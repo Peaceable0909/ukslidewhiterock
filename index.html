@@ -1,0 +1,1322 @@
+<title>WhiteRock Session 4 Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-height deck. Top bar, horizontal scroll-snap track of slides, bottom bar. Navy hero slides, white working slides, red for action and warnings. */
+:root{
+  --bg:#FFFFFF; --surface:#F3F6FC; --ink:#0B1F4B; --muted:#4D5E85; --line:#D6DEEF;
+  --navy:#0B1F4B; --navy-2:#173670; --on-navy:#FFFFFF; --navy-soft:#E4EAF7;
+  --red:#C9162F; --red-fill:#D7263D; --on-red:#FFFFFF; --red-soft:#FCE7EA;
+  --good:#17724A; --good-soft:#DFF3E9;
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08132C; --surface:#10214A; --ink:#F1F4FB; --muted:#A9B7D6; --line:#243B70;
+    --navy:#0E2A63; --navy-2:#1B3F86; --navy-soft:#16295A;
+    --red:#FF6B7E; --red-fill:#D7263D; --red-soft:#3A1A2A;
+    --good:#6FD3A1; --good-soft:#12362B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08132C; --surface:#10214A; --ink:#F1F4FB; --muted:#A9B7D6; --line:#243B70;
+  --navy:#0E2A63; --navy-2:#1B3F86; --navy-soft:#16295A;
+  --red:#FF6B7E; --red-fill:#D7263D; --red-soft:#3A1A2A;
+  --good:#6FD3A1; --good-soft:#12362B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.1;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red-fill);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* chrome */
+.top{display:flex;align-items:center;gap:12px;padding-block:8px;border-bottom:1px solid var(--line);background:var(--bg);flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:15px;white-space:nowrap}
+.brand i{display:block;width:22px;height:22px;background:var(--red-fill);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.sec{flex:1;min-width:0;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icobtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:500;white-space:nowrap}
+.icobtn:hover{border-color:var(--red-fill)}
+.icobtn[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.pbar{height:4px;background:var(--line);flex:0 0 auto}
+.pbar i{display:block;height:100%;width:0;background:var(--red-fill);transition:width .3s}
+.bot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px;border-top:1px solid var(--line);background:var(--bg);flex:0 0 auto}
+.navbtn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:9px 18px;font-weight:700;background:var(--navy);color:var(--on-navy)}
+.navbtn.next{background:var(--red-fill);color:var(--on-red)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.counter{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+
+/* deck */
+.deck{flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;position:relative;padding-block:clamp(16px,3vh,36px)}
+.wrap{max-width:1120px;margin:0 auto;min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:500}
+.kicker::before{content:"";width:22px;height:3px;background:var(--red-fill);border-radius:2px}
+.slide h2{font-size:clamp(1.7rem,4.4vw,3rem);font-weight:800;margin-top:8px}
+.slide .sub{color:var(--muted);max-width:68ch;margin-top:8px;font-size:1.02rem}
+.grid{display:grid;gap:16px;margin-top:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.col{min-width:0}
+.w13{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.w12{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.w190{grid-template-columns:minmax(0,1fr) 190px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card.navy{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.card.red{background:var(--red-fill);color:var(--on-red);border-color:var(--red-fill)}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.lbl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.navy .lbl,.red .lbl{color:inherit;opacity:.8}
+.ul{margin:0;padding-left:1.1rem;display:grid;gap:5px}
+.ul li::marker{color:var(--red-fill)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.pill.red{background:var(--red-soft);border-color:var(--red-fill);color:var(--red)}
+.pill.navy{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.pill.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.note{border-left:5px solid var(--red-fill);background:var(--red-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:16px}
+.note b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.note.navyn{border-left-color:var(--navy-2);background:var(--navy-soft)}
+.note.navyn b{color:var(--ink)}
+.btn{border:2px solid var(--navy);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
+.btn:hover{background:var(--navy);color:var(--on-navy)}
+.btn.red{background:var(--red-fill);border-color:var(--red-fill);color:var(--on-red)}
+.btn.red:hover{filter:brightness(1.1);background:var(--red-fill)}
+.btn.solid{background:var(--navy);color:var(--on-navy)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.big{font-family:var(--f-display);font-weight:800;line-height:1}
+
+/* paper: white card inside a navy slide */
+.paper{--bg:#FFFFFF;--ink:#0B1F4B;--muted:#4D5E85;--line:#D6DEEF;--navy-soft:#E4EAF7;--red:#C9162F;--red-soft:#FCE7EA;background:#fff;color:#0B1F4B;border-color:#fff}
+.navy .ticks label{background:#fff;color:#0B1F4B;border-color:#fff}
+.navy .ticks li:has(input:checked) label{background:#E4EAF7}
+.navy .ticks li:has(input:checked) span{color:#4D5E85}
+.navy .meter{color:#BFCBEA}
+.navy .meter .bar{background:rgba(255,255,255,.25)}
+/* hero slides */
+.hero{background:var(--navy);color:var(--on-navy);--ink:#fff;--muted:#BFCBEA;--line:#2D4A8C}
+.hero .kicker{color:#FF8A99}
+.hero h2{color:#fff}
+.hero .sub{color:#C9D4EF}
+.hero a{color:#FFB3BD}
+.hero .field input[type=date],.hero .field input[type=number],.hero .field select{background:#fff;color:#0B1F4B;border-color:#fff}
+.hero .verdict.no{background:#FCE7EA;color:#C9162F}
+.hero .verdict.yes{background:#DFF3E9;color:#17724A}
+.hero .verdict.mid{background:#E4EAF7;color:#0B1F4B}
+.hero .verdict span{color:#0B1F4B}
+.title-slide{display:flex;isolation:isolate}
+.title-slide .wrap{margin:auto}
+.title-slide::before{content:"";position:absolute;right:-12vmin;bottom:-22vmin;width:70vmin;height:70vmin;border-radius:50%;background:var(--red-fill);z-index:-1}
+.title-slide::after{content:"";position:absolute;right:-4vmin;bottom:-14vmin;width:54vmin;height:54vmin;border-radius:50%;border:2px solid rgba(255,255,255,.55);z-index:-1}
+.title-slide h1{font-size:clamp(2.4rem,8vw,5.6rem);font-weight:800;color:#fff;letter-spacing:-.03em}
+.title-slide h1 em{font-style:normal;color:#FF8A99}
+.stamp{width:clamp(130px,22vmin,200px);aspect-ratio:1;border-radius:50%;border:3px dashed #fff;display:grid;place-items:center;text-align:center;transform:rotate(-9deg);font-family:var(--f-mono);font-size:clamp(9px,1.5vmin,12px);letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:14px;background:rgba(11,31,75,.55)}
+.stamp b{display:block;font-family:var(--f-display);font-size:clamp(1.6rem,5vmin,2.8rem);letter-spacing:0;color:#fff;line-height:1}
+.fac{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.98rem;color:#DDE5F8}
+.fac b{color:#fff}
+
+/* tabs & steppers */
+.tabbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.tab b{font-family:var(--f-mono);font-size:12px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy-soft)}
+.tab:hover{border-color:var(--navy)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tab[aria-selected="true"] b{background:var(--red-fill);color:#fff}
+.pane{margin-top:14px}
+.pane[hidden]{display:none}
+.pane h3{font-size:1.35rem;margin-bottom:8px}
+.stepnav{display:flex;gap:8px;margin-top:14px}
+
+/* checklists */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ticks label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.ticks label:hover{border-color:var(--navy)}
+.ticks input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--navy);border-radius:6px;margin:1px 0 0;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.ticks input:checked{background:var(--red-fill);border-color:var(--red-fill)}
+.ticks input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ticks input:focus-visible{outline:3px solid var(--red-fill);outline-offset:2px}
+.ticks li:has(input:checked) label{background:var(--navy-soft);border-color:var(--navy-2)}
+.ticks li:has(input:checked) span{text-decoration:line-through;text-decoration-color:var(--red-fill);color:var(--muted)}
+.meter{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.meter .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--red-fill);transition:width .25s}
+.meter.full .bar i{background:var(--good)}
+
+/* reveal, flip, details */
+.rv{margin-top:12px}
+.rvbody{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--navy-soft);border-left:5px solid var(--navy-2)}
+.rvbody[hidden]{display:none}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px;perspective:1200px}
+.flip{border:0;background:none;padding:0;text-align:left;display:grid;cursor:pointer;min-width:0}
+.flip>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s;border-radius:14px;padding:18px;min-width:0}
+.flip .f{background:var(--navy);color:var(--on-navy);display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:150px}
+.flip .f .n{font-family:var(--f-display);font-weight:800;font-size:2.6rem;line-height:1;color:#FF8A99}
+.flip .f h3{font-size:1.2rem;color:#fff}
+.flip .f small{font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#BFCBEA}
+.flip .b{background:var(--red-fill);color:#fff;transform:rotateY(180deg);font-size:.95rem}
+.flip .b .lbl{color:#fff;opacity:.85}
+.flip.on .f{transform:rotateY(-180deg)}
+.flip.on .b{transform:rotateY(0)}
+details.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+details.acc+details.acc{margin-top:10px}
+details.acc summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;font-family:var(--f-display);font-weight:700;font-size:1.1rem}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--f-mono);font-size:13px;flex:0 0 auto}
+details.acc summary::after{content:"+";margin-left:auto;font-size:1.6rem;color:var(--red);line-height:1}
+details.acc[open] summary::after{content:"–"}
+details.acc[open] summary .n{background:var(--red-fill)}
+details.acc .in{padding:0 16px 16px 60px}
+
+/* inputs */
+.field{display:grid;gap:5px;min-width:0}
+.field label,.field .lab{font-size:13px;font-weight:700}
+.field input[type=number],.field input[type=date],.field select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0}
+.field input:focus,.field select:focus{border-color:var(--navy);outline:none}
+input[type=range]{width:100%;accent-color:var(--red-fill)}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:8px 14px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.out{background:var(--navy);color:#fff;border-radius:14px;padding:18px;min-width:0}
+.out .lbl{color:#BFCBEA}
+.out .big{font-size:clamp(2rem,5vw,3.2rem);color:#fff}
+.out .big.r{color:#FF8A99}
+.verdict{border-radius:12px;padding:14px 16px;font-weight:700;margin-top:12px}
+.verdict.no{background:var(--red-soft);border:2px solid var(--red-fill);color:var(--red)}
+.verdict.yes{background:var(--good-soft);border:2px solid var(--good);color:var(--good)}
+.verdict.mid{background:var(--navy-soft);border:2px solid var(--navy-2);color:var(--ink)}
+.verdict span{display:block;font-weight:400;color:var(--ink);margin-top:3px;font-size:.95rem}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:12px}
+.days i{aspect-ratio:1;border-radius:5px;background:var(--line);display:block}
+.days i.on{background:var(--red-fill)}
+.days.ok i.on{background:var(--good)}
+.stat{display:flex;flex-direction:column;gap:4px}
+.money{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1}
+.splitbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin-top:10px}
+.splitbar i{display:block;height:100%;transition:width .3s}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+/* CAS mock */
+.cas{background:#fff;color:#0B1F4B;border-radius:12px;border:1px solid #cfd8ec;padding:16px;box-shadow:0 10px 30px rgba(11,31,75,.18);position:relative}
+.cas h3{font-size:1rem;color:#0B1F4B;border-bottom:3px solid #D7263D;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cas dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:13.5px}
+.cas dt{color:#55668c} .cas dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.cas dd.t{background:#FCE7EA;border-radius:4px;padding:0 4px}
+.cas .wm{position:absolute;right:12px;bottom:8px;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:#9aa8c8}
+
+/* case files */
+.cases{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;margin-top:20px}
+.caselist{display:grid;gap:8px;align-content:start}
+.cf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;position:relative}
+.cf:hover{border-color:var(--navy)}
+.cf[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cf .no{font-family:var(--f-display);font-weight:800;font-size:1.6rem;color:var(--red);width:1.6rem;text-align:center}
+.cf[aria-pressed="true"] .no{color:#FF8A99}
+.cf small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cf[aria-pressed="true"] small{color:#BFCBEA}
+.cf strong{display:block;font-size:.92rem;line-height:1.25}
+.cf.seen::after{content:"✓";position:absolute;right:10px;top:8px;color:var(--good);font-weight:800}
+.cf[aria-pressed="true"].seen::after{color:#8CE0B5}
+.casepanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.casepanel h3{font-size:clamp(1.3rem,3vw,1.9rem);margin:8px 0 10px}
+.casehead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.folder{position:relative;border-top:6px solid var(--red-fill)}
+
+/* scorer */
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.sc label{font-size:14px;font-weight:700}
+.sc output{font-family:var(--f-mono);font-size:13px;text-align:right}
+.sc input{grid-column:1/-1}
+.gauge{width:min(100%,210px);margin:0 auto;display:block}
+.bands{display:grid;gap:6px;margin-top:12px}
+.bands div{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);font-size:13px;color:#DDE5F8}
+.bands div.on{background:#fff;color:var(--navy);font-weight:700;border-color:#fff}
+
+/* quiz */
+.quiz{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(16px,3vw,28px);min-width:0;position:relative;overflow:hidden}
+.quiz::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--red-fill);opacity:.9}
+.qdots{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.qdots i{width:26px;height:8px;border-radius:99px;background:rgba(255,255,255,.25)}
+.qdots i.cur{background:#fff}
+.qdots i.ok{background:#5FD3A0}
+.qdots i.bad{background:#FF6B7E}
+.qq{font-family:var(--f-display);font-weight:800;font-size:clamp(1.4rem,3.4vw,2.2rem);margin:16px 0;position:relative;max-width:30ch}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
+.qo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-weight:500}
+.qo b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:var(--navy);font-family:var(--f-mono);font-size:13px}
+.qo:hover:not(:disabled){border-color:#fff;background:rgba(255,255,255,.14)}
+.qo.right{background:#1E8A5C;border-color:#7BE0B1}
+.qo.wrong{background:#B3203A;border-color:#FF9AA8}
+.qo:disabled{cursor:default}
+.qexp{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff;color:var(--navy);position:relative}
+.qexp[hidden]{display:none}
+.qexp b{font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--red)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;position:relative}
+.qscore{font-family:var(--f-mono);font-size:13px;color:#DDE5F8}
+.qres{text-align:center;position:relative;padding-block:10px}
+.qres .big{font-size:clamp(3.4rem,12vw,7rem);color:#fff}
+.qres .big span{color:#FF8A99}
+.qres p{max-width:44ch;margin:8px auto}
+.review{display:grid;gap:6px;margin-top:14px;text-align:left;position:relative}
+.review div{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.08);font-size:13.5px}
+.review span{flex:0 0 auto;font-weight:800}
+
+/* misc */
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-top:20px}
+.pair .arrow{align-self:center;font-family:var(--f-display);font-size:2rem;color:var(--red)}
+.who{border-radius:16px;padding:20px;cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--surface)}
+.who.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.who.on.red{background:var(--red-fill);border-color:var(--red-fill)}
+.timeline{display:grid;gap:0;margin-top:6px}
+.tl{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding-bottom:16px;position:relative}
+.tl::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
+.tl:last-child::before{display:none}
+.tl .nn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red-fill);color:#fff;font-family:var(--f-mono);font-size:13px}
+.src{display:grid;gap:8px}
+.src a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;background:var(--bg)}
+.src a:hover{border-color:var(--red-fill)}
+.src a span{color:var(--red)}
+.timer{font-family:var(--f-mono);font-size:clamp(2.4rem,7vw,4rem);font-weight:500}
+
+/* menu & notes */
+.menu{position:fixed;inset:0;z-index:50;background:rgba(8,19,44,.7);display:flex;justify-content:flex-end}
+.menu[hidden]{display:none}
+.menu nav{width:min(420px,100%);background:var(--bg);color:var(--ink);height:100%;overflow-y:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 30px 20px;border-left:4px solid var(--red-fill)}
+.menu h3{font-size:1.2rem;margin-bottom:12px}
+.menu .grp{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:16px 0 6px}
+.menu button.it{display:grid;grid-template-columns:2rem minmax(0,1fr);width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px;font-weight:500}
+.menu button.it:hover,.menu button.it.cur{background:var(--navy-soft)}
+.menu button.it b{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:2px}
+.notes{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--navy);color:#fff;border-top:4px solid var(--red-fill);padding:14px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));max-height:42vh;overflow-y:auto}
+.notes[hidden]{display:none}
+.notes .in{max-width:1120px;margin:0 auto}
+.notes .lbl{color:#FF8A99}
+
+@media (max-width:820px){
+  .g2,.g3,.cases,.w13,.w12,.w190{grid-template-columns:minmax(0,1fr)}
+  .qopts{grid-template-columns:minmax(0,1fr)}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .pair .arrow{transform:rotate(90deg);justify-self:center}
+  details.acc .in{padding-left:16px}
+  .hint,.brand span{display:none}
+  .sec{display:none}
+  .top{justify-content:space-between}
+  .caselist{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top gut">
+  <div class="brand"><i></i><span>WhiteRock · Session 4</span></div>
+  <div class="sec" id="secname"></div>
+  <button class="icobtn" id="bmenu" type="button" aria-haspopup="dialog">Slides</button>
+  <button class="icobtn" id="bnotes" type="button" aria-pressed="false">Notes</button>
+  <button class="icobtn" id="btheme" type="button" aria-label="Switch light and dark">Theme</button>
+</header>
+<div class="pbar" aria-hidden="true"><i id="pfill"></i></div>
+
+<main class="deck" id="deck" tabindex="-1">
+
+<!-- 1 TITLE -->
+<section class="slide hero title-slide gut" data-title="Welcome" data-sec="Opening" data-notes="Welcome staff. Introduce yourselves as joint facilitators. State the aim: by the end, every counsellor can guide students through the UK Student visa, judge interview readiness, spot weak applications and give accurate destination advice. Peaceable covers the UK process, finances, credibility interviews, refusals, dependants and UK case studies. Samuel covers other destinations.">
+  <div class="wrap" style="width:100%">
+    <div class="row" style="gap:28px;align-items:center;justify-content:space-between">
+      <div style="min-width:0;flex:1 1 420px">
+        <div class="kicker">WhiteRock Educational Services · Training Session 4</div>
+        <h1 style="margin-top:14px">Student Visas <em>&amp;</em> Other Destinations</h1>
+        <p class="sub" style="font-size:1.15rem;margin-top:14px">UK Student visa process, finances, credibility interviews, refusals and dependants, with live exercises, case files and a quiz.</p>
+        <div class="fac"><span><b>Peaceable Olaniyi</b> · Visa Application cum Verification Officer</span><span><b>Samuel Gbenga Robert</b> · Joint Lead</span></div>
+        <div class="row" style="margin-top:26px"><button class="btn red" data-go="2" type="button">Start the session</button><span class="hint" style="color:#C9D4EF">Use ← → keys · N for notes</span></div>
+      </div>
+      <div class="stamp" aria-label="Session date"><div>Session 4<b>11 JUN</b>2027 · 2:00 pm WAT</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide gut" data-title="Today’s route" data-sec="Opening" data-notes="Walk through the route. Tell staff there are calculators, case files and a quiz, so they should have a phone or pen ready. Total session 150 minutes, run of show suggested: welcome 10, UK journey 20, finance and Scenario 4B 25, refusals and dependants 10, interviews and Scenario 4A 35, other destinations 20, low-budget destinations 20, quiz and close 10.">
+  <div class="wrap">
+    <div class="kicker">Your route through the session</div>
+    <h2>Five stops. Tap one to jump.</h2>
+    <div class="grid g-auto" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+      <button class="card navy" data-go="3" type="button" style="text-align:left"><div class="lbl">Stop 1</div><h3 style="color:#fff;margin-top:6px">The UK visa journey</h3><p style="font-size:.92rem;opacity:.85">Eligibility, CAS, TB, fees, biometrics</p></button>
+      <button class="card" data-go="9" type="button" style="text-align:left"><div class="lbl">Stop 2</div><h3 style="margin-top:6px">Show the money</h3><p style="font-size:.92rem;color:var(--muted)">Maintenance, 28 days, sponsors</p></button>
+      <button class="card navy" data-go="13" type="button" style="text-align:left"><div class="lbl">Stop 3</div><h3 style="color:#fff;margin-top:6px">Credibility interviews</h3><p style="font-size:.92rem;opacity:.85">Questions, mock interview, scoring</p></button>
+      <button class="card" data-go="20" type="button" style="text-align:left"><div class="lbl">Stop 4</div><h3 style="margin-top:6px">Refusals &amp; dependants</h3><p style="font-size:.92rem;color:var(--muted)">Review process and eligibility checker</p></button>
+      <button class="card red" data-go="23" type="button" style="text-align:left"><div class="lbl">Stop 5</div><h3 style="color:#fff;margin-top:6px">Case files &amp; quiz</h3><p style="font-size:.92rem;opacity:.9">Eight cases, Emeka, 10-question quiz</p></button>
+    </div>
+    <div class="note navyn"><b>How this session works</b>Almost every slide has something to tap, tick, slide or reveal. Staff answer first, then you reveal.</div>
+  </div>
+</section>
+
+<!-- 3 OVERVIEW -->
+<section class="slide gut" data-title="Understanding the Student visa" data-sec="UK visa process" data-notes="Explain the difference between university admission and visa approval. A university decides whether to admit a student. UKVI decides whether the student meets the immigration requirements. Source: GOV.UK Student visa overview.">
+  <div class="wrap">
+    <div class="kicker">UK visa process</div>
+    <h2>Understanding the UK Student visa</h2>
+    <p class="sub">It allows eligible international students to study at an approved UK institution. Tap each requirement as you cover it.</p>
+    <div class="grid g2">
+      <div class="col card">
+        <h3>Basic eligibility</h3>
+        <ul class="ticks">
+          <li><label><input type="checkbox"><span>At least 16 years old</span></label></li>
+          <li><label><input type="checkbox"><span>Unconditional offer for an eligible course from a licensed Student sponsor</span></label></li>
+          <li><label><input type="checkbox"><span>A valid Confirmation of Acceptance for Studies (CAS)</span></label></li>
+          <li><label><input type="checkbox"><span>Required English language standard</span></label></li>
+          <li><label><input type="checkbox"><span>Financial requirements met</span></label></li>
+          <li><label><input type="checkbox"><span>Parental consent if aged 16 or 17</span></label></li>
+        </ul>
+      </div>
+      <div class="col" data-tabs>
+        <h3 style="margin-bottom:10px">Who decides what?</h3>
+        <div class="tabbar" role="tablist"><button class="tab" role="tab" data-t="u" aria-selected="true">University</button><button class="tab" role="tab" data-t="v" aria-selected="false">UKVI</button></div>
+        <div class="pane card navy" data-p="u"><div class="lbl">Admission</div><div class="big" style="font-size:2.2rem;margin:8px 0">“Can you join us?”</div><p>The university decides whether to admit the student, and issues the CAS.</p></div>
+        <div class="pane card red" data-p="v" hidden><div class="lbl">Immigration</div><div class="big" style="font-size:2.2rem;margin:8px 0">“Do you qualify?”</div><p>UK Visas and Immigration makes the final decision on the visa. An offer or CAS never guarantees it.</p></div>
+        <ul class="ul" style="margin-top:14px"><li>The institution must hold a valid Student sponsor licence.</li><li>The course must meet the Student route requirements.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CAS -->
+<section class="slide gut" data-title="What is a CAS?" data-sec="UK visa process" data-notes="Use a real or anonymised CAS as a demonstration. Show staff how to compare the CAS against the offer letter, passport and visa application form. A CAS is normally valid for six months from its issue date for a Student visa application. Staff should check the actual CAS issue date before advising a student to apply. Source: GOV.UK.">
+  <div class="wrap">
+    <div class="kicker">UK visa process</div>
+    <h2>What is a CAS?</h2>
+    <p class="sub">Confirmation of Acceptance for Studies: an electronic record issued by a licensed UK education provider to support the application. The red fields below are where counsellors find mistakes.</p>
+    <div class="grid g2">
+      <div class="col">
+        <div class="cas" aria-label="Example CAS, fictional">
+          <h3><span>CONFIRMATION OF ACCEPTANCE FOR STUDIES</span><span class="mono" style="font-size:11px">EXAMPLE</span></h3>
+          <dl>
+            <dt>Student</dt><dd class="t">Ada N. Okafor (fictional)</dd>
+            <dt>CAS reference</dt><dd class="mono">E4G•••••••••</dd>
+            <dt>Sponsor</dt><dd>Example University · licence no. on file</dd>
+            <dt>Course</dt><dd class="t">MSc International Business, RQF 7</dd>
+            <dt>Dates</dt><dd class="t">22 Sep 2027 → 30 Sep 2028</dd>
+            <dt>Tuition</dt><dd class="t">£18,000 for the period</dd>
+            <dt>Already paid</dt><dd class="t">£5,000</dd>
+            <dt>English</dt><dd>Assessment recorded</dd>
+          </dl>
+          <div class="wm">FICTIONAL SAMPLE</div>
+        </div>
+        <div class="note navyn"><b>Validity</b>A CAS is normally valid for six months from issue for a Student visa application. Check the actual issue date.</div>
+      </div>
+      <div class="col card">
+        <h3>Check before the student applies</h3>
+        <ul class="ticks">
+          <li><label><input type="checkbox"><span>Name and personal details match the passport</span></label></li>
+          <li><label><input type="checkbox"><span>Course title matches the offer</span></label></li>
+          <li><label><input type="checkbox"><span>Course dates are correct</span></label></li>
+          <li><label><input type="checkbox"><span>Tuition fees are correct</span></label></li>
+          <li><label><input type="checkbox"><span>Amount already paid is accurate</span></label></li>
+          <li><label><input type="checkbox"><span>CAS is valid and has not been withdrawn</span></label></li>
+          <li><label><input type="checkbox"><span>CAS reference is within its validity period</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 JOURNEY -->
+<section class="slide gut" data-title="The application journey" data-sec="UK visa process" data-notes="Emphasise the order. Students should not rush to submit an application before checking the CAS, financial evidence and supporting documents. Click through the seven steps with staff and ask what could go wrong at each. Source: GOV.UK.">
+  <div class="wrap" data-tabs data-stepper>
+    <div class="kicker">UK visa process</div>
+    <h2>The application journey</h2>
+    <p class="sub">Seven steps, in this order. Tap a step or use Next.</p>
+    <div class="tabbar" role="tablist" style="margin-top:16px">
+      <button class="tab" role="tab" data-t="1" aria-selected="true"><b>1</b>Admission</button>
+      <button class="tab" role="tab" data-t="2" aria-selected="false"><b>2</b>CAS</button>
+      <button class="tab" role="tab" data-t="3" aria-selected="false"><b>3</b>Documents</button>
+      <button class="tab" role="tab" data-t="4" aria-selected="false"><b>4</b>Online form</button>
+      <button class="tab" role="tab" data-t="5" aria-selected="false"><b>5</b>Charges</button>
+      <button class="tab" role="tab" data-t="6" aria-selected="false"><b>6</b>Identity</button>
+      <button class="tab" role="tab" data-t="7" aria-selected="false"><b>7</b>Decision</button>
+    </div>
+    <div class="card" style="margin-top:12px;min-height:240px">
+      <div class="pane" data-p="1" style="margin:0"><h3>Secure admission</h3><ul class="ul"><li>Apply to a licensed UK institution.</li><li>Receive an offer.</li><li>Meet the admission conditions.</li><li>Complete any required pre-CAS checks.</li></ul></div>
+      <div class="pane" data-p="2" hidden style="margin:0"><h3>Obtain the CAS</h3><ul class="ul"><li>Meet the institution’s CAS requirements.</li><li>Pay the required deposit or tuition amount.</li><li>Check the CAS details carefully.</li></ul></div>
+      <div class="pane" data-p="3" hidden style="margin:0"><h3>Prepare supporting documents</h3><ul class="ul"><li>Valid passport and CAS reference number.</li><li>Financial evidence, where required.</li><li>TB certificate, where required.</li><li>ATAS certificate, where applicable.</li><li>Parental consent documents, where applicable.</li><li>Other documents based on the student’s circumstances.</li></ul></div>
+      <div class="pane" data-p="4" hidden style="margin:0"><h3>Complete the online application</h3><ul class="ul"><li>Enter personal and passport details.</li><li>Provide CAS information.</li><li>Answer immigration and travel history questions.</li><li>Declare previous refusals where requested.</li><li>Review all answers before submission.</li></ul></div>
+      <div class="pane" data-p="5" hidden style="margin:0"><h3>Pay the required charges</h3><ul class="ul"><li>Student visa application fee.</li><li>Immigration Health Surcharge, where applicable.</li></ul></div>
+      <div class="pane" data-p="6" hidden style="margin:0"><h3>Complete identity verification</h3><ul class="ul"><li>Use the UK Immigration: ID Check app if instructed.</li><li>Otherwise, attend a Visa Application Centre for biometrics.</li></ul></div>
+      <div class="pane" data-p="7" hidden style="margin:0"><h3>Await the decision</h3><ul class="ul"><li>Monitor email and application updates.</li><li>Respond to UKVI requests.</li><li>Review the decision and eVisa instructions.</li></ul></div>
+    </div>
+    <div class="stepnav"><button class="btn" type="button" data-step="-1">← Back</button><button class="btn red" type="button" data-step="1">Next step →</button></div>
+    <div class="note"><b>Order matters</b>Never submit before the CAS, financial evidence and documents have been checked.</div>
+  </div>
+</section>
+
+<!-- 6 TB -->
+<section class="slide gut" data-title="TB testing" data-sec="UK visa process" data-notes="Do not tell every applicant from a particular country that a TB certificate is automatically required. Check the official country list and the applicant’s residence history. The roadmap identifies Nigerian applicants; also check guidance for applicants who have lived in Sierra Leone or another listed country. GOV.UK lists approved testing arrangements in both. Source: GOV.UK TB test pages.">
+  <div class="wrap">
+    <div class="kicker">UK visa process</div>
+    <h2>Does this student need a TB test?</h2>
+    <p class="sub">Tick what is true for your student. The answer depends on residence history, not nationality alone.</p>
+    <div class="grid g2">
+      <div class="col card">
+        <h3>Student facts</h3>
+        <ul class="ticks" id="tbq">
+          <li><label><input type="checkbox" data-tb="stay"><span>Will stay in the UK for six months or longer</span></label></li>
+          <li><label><input type="checkbox" data-tb="lived"><span>Has lived in a country on the UK TB testing list for at least six months</span></label></li>
+          <li><label><input type="checkbox" data-tb="recent"><span>Was living in a listed country within the six months before applying</span></label></li>
+        </ul>
+        <div class="verdict mid" id="tbres" aria-live="polite">Tick the facts above.</div>
+      </div>
+      <div class="col">
+        <div class="card navy"><div class="lbl">If a certificate is required</div><ul class="ul" style="margin-top:8px"><li>Use a Home Office-approved clinic.</li><li>Obtain the TB certificate.</li><li>Check its validity before submitting.</li><li>Follow the clinic’s appointment and medical instructions.</li><li>Allow time for further medical checks.</li></ul></div>
+        <div class="note"><b>Verification point</b>Check the official country list for every applicant. GOV.UK lists approved clinics in both Nigeria and Sierra Leone.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 IHS -->
+<section class="slide gut" data-title="Health surcharge and fees" data-sec="UK visa process" data-notes="Use an example of a student whose course lasts one year but whose immigration permission extends beyond the course dates. Explain why the IHS calculation follows the visa period rather than the course duration alone. The calculator is an estimate: the amount shown in the application is the one to pay. Figures are reference figures from your notes checked on 10 December 2026. Recheck before 11 June 2027. Source: GOV.UK IHS page.">
+  <div class="wrap">
+    <div class="kicker">UK visa process</div>
+    <h2>Health surcharge and visa fees</h2>
+    <p class="sub">The Immigration Health Surcharge (IHS) gives eligible visa holders access to NHS services. It follows the length of the visa, not just the course.</p>
+    <div class="grid g2">
+      <div class="col card">
+        <div class="field"><span class="lab">Length of visa permission: <b id="ihs-m">16</b> months</span><input type="range" id="ihs" min="1" max="36" value="16" aria-label="Visa length in months"></div>
+        <p class="hint" style="margin-top:6px">Example: a 12-month course whose permission runs 4 months beyond the course end.</p>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="stat"><span class="lbl">Application fee (from outside UK)</span><span class="money" style="font-size:2rem">£558</span></div>
+          <div class="stat"><span class="lbl">Student IHS rate</span><span class="money" style="font-size:2rem">£776<small style="font-size:.9rem;font-weight:500"> / year</small></span></div>
+        </div>
+      </div>
+      <div class="col out">
+        <div class="lbl">Estimated IHS for one applicant</div>
+        <div class="big" id="ihs-out" style="margin:8px 0">£1,164</div>
+        <p id="ihs-why" style="color:#DDE5F8;font-size:.95rem"></p>
+        <div class="note" style="color:var(--ink)"><b>Always confirm</b>Reference figures only. Use the amount shown in the application before payment.</div>
+      </div>
+    </div>
+    <div class="grid g-auto" style="margin-top:14px"><div class="card"><div class="lbl">Check</div><p>Expected visa length · IHS amount shown · dependants applying · each applicant has paid · payment confirmation saved.</p></div></div>
+  </div>
+</section>
+
+<!-- 8 BIOMETRICS -->
+<section class="slide gut" data-title="Biometrics and decision" data-sec="UK visa process" data-notes="Explain that completing biometrics does not mean the visa has been approved. The decision comes after UKVI considers the application. Applications from outside the UK usually take about three weeks, some take longer. Source: GOV.UK.">
+  <div class="wrap" data-tabs data-stepper>
+    <div class="kicker">UK visa process</div>
+    <h2>Biometrics, decision and after approval</h2>
+    <div class="tabbar" role="tablist" style="margin-top:16px">
+      <button class="tab" role="tab" data-t="1" aria-selected="true"><b>1</b>Identity</button>
+      <button class="tab" role="tab" data-t="2" aria-selected="false"><b>2</b>After submission</button>
+      <button class="tab" role="tab" data-t="3" aria-selected="false"><b>3</b>Decision</button>
+      <button class="tab" role="tab" data-t="4" aria-selected="false"><b>4</b>After approval</button>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card" style="min-height:230px">
+        <div class="pane" data-p="1" style="margin:0"><h3>Biometrics and identity</h3><p class="lbl">UKVI will instruct the student to…</p><ul class="ul" style="margin-top:8px"><li>Use the UK Immigration: ID Check app, or</li><li>Attend a Visa Application Centre.</li><li>Provide fingerprints and a photograph where required.</li><li>Present the passport or travel document when instructed.</li></ul></div>
+        <div class="pane" data-p="2" hidden style="margin:0"><h3>After submission</h3><ul class="ul"><li>UKVI reviews the application and supporting information.</li><li>UKVI may verify documents.</li><li>UKVI may request additional information.</li><li>UKVI may invite the student to a credibility interview.</li></ul></div>
+        <div class="pane" data-p="3" hidden style="margin:0"><h3>The decision</h3><ul class="ul"><li>Successful: instructions for accessing the eVisa.</li><li>Refused: a decision explaining the reasons.</li><li>Check the decision carefully before making plans.</li></ul></div>
+        <div class="pane" data-p="4" hidden style="margin:0"><h3>After approval</h3><ul class="ul"><li>Check the eVisa details.</li><li>Confirm the visa conditions.</li><li>Check the permitted travel dates.</li><li>Travel in line with the visa conditions.</li></ul></div>
+      </div>
+      <div class="out"><div class="lbl">Typical decision time, outside the UK</div><div class="big" style="margin:10px 0">≈ 3 weeks</div><p style="color:#DDE5F8">Some applications take longer because of verification, interviews or individual circumstances.</p></div>
+    </div>
+    <div class="note"><b>Remember</b>Finishing biometrics does not mean the visa is approved.</div>
+  </div>
+</section>
+
+<!-- 9 FINANCE CALC -->
+<section class="slide gut" data-title="The financial requirement" data-sec="Finance" data-notes="Teach staff to calculate the course fee balance and maintenance requirement separately. Do not treat the tuition deposit as the student’s living-cost funds. Maintenance reference figures from your notes checked on 10 December 2026: £1,570 per month London, £1,203 outside London, up to 9 months. Recheck before 11 June 2027. The calculator excludes dependants and exemptions. Source: GOV.UK Student visa money page.">
+  <div class="wrap">
+    <div class="kicker">Finance</div>
+    <h2>Show the money: build a requirement</h2>
+    <p class="sub">Funds must cover outstanding course fees, UK living costs, and maintenance for eligible dependants. Change the inputs, then see how the total is made.</p>
+    <div class="grid g2">
+      <div class="col card">
+        <div class="field"><span class="lab">Where is the institution?</span><div class="seg" id="loc"><button type="button" aria-pressed="false" data-v="1570">London · £1,570/mo</button><button type="button" aria-pressed="true" data-v="1203">Outside London · £1,203/mo</button></div></div>
+        <div class="field" style="margin-top:14px"><span class="lab">Maintenance months (up to 9): <b id="fm">9</b></span><input type="range" id="fmon" min="1" max="9" value="9" aria-label="Months"></div>
+        <div class="grid g2" style="margin-top:12px">
+          <div class="field"><label for="ffee">Course fees on CAS (£)</label><input type="number" id="ffee" value="18000" min="0" step="100"></div>
+          <div class="field"><label for="fpaid">Already paid (£)</label><input type="number" id="fpaid" value="5000" min="0" step="100"></div>
+        </div>
+        <p class="hint" style="margin-top:8px">Example figures. Dependants and exemptions are not included.</p>
+      </div>
+      <div class="col out">
+        <div class="lbl">Funds the student must show</div>
+        <div class="big" id="ftot" style="margin:6px 0">£23,827</div>
+        <div class="splitbar" aria-hidden="true"><i id="s1" style="background:#FF8A99;width:50%"></i><i id="s2" style="background:#fff;width:50%"></i></div>
+        <div style="margin-top:12px;display:grid;gap:6px;font-size:.95rem">
+          <div><span class="dot" style="background:#FF8A99"></span>Course fee balance: <b id="fbal">£13,000</b></div>
+          <div><span class="dot" style="background:#fff"></span>Maintenance: <b id="fmain">£10,827</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>Don’t mix them up</b>A tuition deposit is not the student’s living-cost funds. Calculate the fee balance and maintenance separately.</div>
+  </div>
+</section>
+
+<!-- 10 28 DAYS -->
+<section class="slide hero gut" data-title="The 28-day holding period" data-sec="Finance" data-notes="Ask staff to inspect a sample bank statement. Let them identify the opening balance, transactions, lowest balance and closing date. Rule from your notes: funds must be held for 28 consecutive days, the balance must not fall below the required amount, and the end date of the 28-day period must fall within 31 days before the application date. The calculator counts elapsed days as a teaching aid. Check exact counting rules on GOV.UK. Common mistakes: applying after 10 or 15 days, balance dipping, old statement, funds not accessible, checking only the final balance. Source: GOV.UK.">
+  <div class="wrap">
+    <div class="kicker">Finance</div>
+    <h2>The 28-day holding period</h2>
+    <p class="sub">Funds must stay at or above the required amount for 28 consecutive days, and the evidence must be recent. Move the dates.</p>
+    <div class="grid g2">
+      <div class="col card" style="background:var(--navy-2);border-color:var(--line);color:#fff">
+        <div class="grid g2" style="margin-top:0">
+          <div class="field"><label for="dfunds" style="color:#fff">Funds reached the required balance on</label><input type="date" id="dfunds" value="2027-05-20"></div>
+          <div class="field"><label for="dapp" style="color:#fff">Planned application date</label><input type="date" id="dapp" value="2027-05-30"></div>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="d10" type="button" style="color:#fff;border-color:#fff;background:transparent">Emeka: 10 days</button><button class="btn" id="d28" type="button" style="color:#fff;border-color:#fff;background:transparent">Fix the date</button></div>
+        <div class="lbl" style="margin-top:16px;color:#BFCBEA">Days held by application date: <b id="dn" style="color:#fff">10</b> of 28</div>
+        <div class="days" id="dgrid" aria-hidden="true"></div>
+        <div class="verdict no" id="dver" aria-live="polite"></div>
+      </div>
+      <div class="col">
+        <div class="card" style="background:#fff;color:#0B1F4B;border-color:#fff"><div class="lbl" style="color:#4D5E85">Earliest the 28 days can complete</div><div class="big" id="dearly" style="font-size:2rem;margin-top:6px;color:#0B1F4B">—</div><div class="lbl" style="margin-top:12px;color:#4D5E85">Latest application if the statement closes that day (31 days)</div><div class="big" id="dlate" style="font-size:1.6rem;margin-top:6px;color:#C9162F">—</div></div>
+        <div class="card" style="margin-top:12px;background:transparent;border-color:#2D4A8C;color:#fff"><div class="lbl" style="color:#BFCBEA">Common mistakes</div><ul class="ul" style="margin-top:6px"><li>Applying after 10 or 15 days</li><li>Balance dipping below the required amount</li><li>Submitting an old statement</li><li>Funds not immediately accessible</li><li>Checking only the final balance</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 SPONSOR -->
+<section class="slide gut" data-title="Sponsorship and parent funding" data-sec="Finance" data-notes="A sponsor’s willingness to pay is not enough. Staff must establish the source, ownership, availability and documentary evidence of the funds. Four funding types: student’s own funds, parent or legal guardian’s funds, eligible official financial sponsor, qualifying student loan. Source: GOV.UK.">
+  <div class="wrap">
+    <div class="kicker">Finance</div>
+    <h2>Sponsorship and parent funding</h2>
+    <p class="sub">A student does not always use personal savings. Pick a funding route to see what to check.</p>
+    <div data-tabs style="margin-top:16px">
+      <div class="tabbar" role="tablist"><button class="tab" role="tab" data-t="own" aria-selected="false">Student’s own</button><button class="tab" role="tab" data-t="par" aria-selected="true">Parent or guardian</button><button class="tab" role="tab" data-t="off" aria-selected="false">Official sponsor</button><button class="tab" role="tab" data-t="loan" aria-selected="false">Student loan</button></div>
+      <div class="pane card" data-p="own" hidden><h3>The student’s own qualifying funds</h3><p>Check the account holder, access to the funds, and the full 28-day balance.</p></div>
+      <div class="pane card" data-p="par">
+        <h3>When a parent provides the funds, check…</h3>
+        <ul class="ticks">
+          <li><label><input type="checkbox"><span>The account belongs to the parent or legal guardian</span></label></li>
+          <li><label><input type="checkbox"><span>The funds are immediately accessible</span></label></li>
+          <li><label><input type="checkbox"><span>The required balance has been held for 28 consecutive days</span></label></li>
+          <li><label><input type="checkbox"><span>Relationship evidence exists, such as a birth certificate</span></label></li>
+          <li><label><input type="checkbox"><span>The parent gives written consent for the student to use the funds</span></label></li>
+          <li><label><input type="checkbox"><span>Documents meet the applicable UKVI requirements</span></label></li>
+        </ul>
+      </div>
+      <div class="pane card" data-p="off" hidden><h3>Official financial sponsor</h3><ul class="ul"><li>Confirm the sponsor’s identity.</li><li>Check the sponsorship letter.</li><li>Confirm what the sponsorship covers.</li><li>Check whether any personal funds are still required.</li></ul></div>
+      <div class="pane card" data-p="loan" hidden><h3>A qualifying student loan</h3><p>Confirm the loan qualifies and that the evidence meets the requirements.</p></div>
+    </div>
+    <div class="note"><b>Willingness is not evidence</b>Establish the source, ownership, availability and documents for the funds.</div>
+  </div>
+</section>
+
+<!-- 12 VERIFY -->
+<section class="slide gut" data-title="Financial evidence checklist" data-sec="Finance" data-notes="The answer should focus on the financial evidence and the application date. Staff should not encourage an applicant to submit before meeting the requirement. Exercise answers: 1 No, funds held only 10 days. 2 Statements showing the required balance for 28 consecutive days, ending within 31 days before application, plus sponsor evidence if a sponsor’s funds. 3 No. 4 Explain the rule, ask the student to wait, and re-prepare the evidence.">
+  <div class="wrap">
+    <div class="kicker">Finance</div>
+    <h2>Before you submit: verify the evidence</h2>
+    <div class="grid g2">
+      <div class="col" data-tabs>
+        <div class="tabbar" role="tablist"><button class="tab" role="tab" data-t="b" aria-selected="true">Bank statement</button><button class="tab" role="tab" data-t="s" aria-selected="false">Sponsor</button><button class="tab" role="tab" data-t="a" aria-selected="false">Application</button></div>
+        <div class="pane card" data-p="b"><ul class="ticks">
+          <li><label><input type="checkbox"><span>Correct account holder and bank details</span></label></li>
+          <li><label><input type="checkbox"><span>Appropriate statement period</span></label></li>
+          <li><label><input type="checkbox"><span>Balance held throughout the 28 days</span></label></li>
+          <li><label><input type="checkbox"><span>Closing balance meets the requirement</span></label></li>
+          <li><label><input type="checkbox"><span>Evidence within the 31-day period</span></label></li>
+          <li><label><input type="checkbox"><span>No unexplained or inconsistent information</span></label></li>
+          <li><label><input type="checkbox"><span>Funds are accessible</span></label></li></ul></div>
+        <div class="pane card" data-p="s" hidden><ul class="ticks">
+          <li><label><input type="checkbox"><span>Sponsor’s identity</span></label></li>
+          <li><label><input type="checkbox"><span>Relationship to the student</span></label></li>
+          <li><label><input type="checkbox"><span>Sponsor’s consent</span></label></li>
+          <li><label><input type="checkbox"><span>Evidence of the sponsor’s funds</span></label></li>
+          <li><label><input type="checkbox"><span>Documents consistent with application answers</span></label></li></ul></div>
+        <div class="pane card" data-p="a" hidden><ul class="ticks">
+          <li><label><input type="checkbox"><span>Correct tuition fee balance</span></label></li>
+          <li><label><input type="checkbox"><span>Correct maintenance calculation</span></label></li>
+          <li><label><input type="checkbox"><span>Correct London or outside-London classification</span></label></li>
+          <li><label><input type="checkbox"><span>Dependants included where eligible</span></label></li>
+          <li><label><input type="checkbox"><span>All required documents available</span></label></li></ul></div>
+      </div>
+      <div class="col card navy">
+        <div class="lbl">Practical exercise</div>
+        <h3 style="color:#fff;margin:6px 0 10px">The big deposit</h3>
+        <p>A bank statement shows a large deposit made <b>10 days</b> before the proposed application date.</p>
+        <div class="rv"><button class="btn red rvbtn" type="button">Q1 · Does the student meet the 28-day requirement?</button><div class="rvbody" hidden style="color:var(--navy)">No. The funds have been held for only 10 of the 28 days.</div></div>
+        <div class="rv"><button class="btn red rvbtn" type="button">Q2 · What further evidence is needed?</button><div class="rvbody" hidden style="color:var(--navy)">Statements showing the required balance for 28 consecutive days, ending within 31 days before applying, plus sponsor evidence if the funds are a sponsor’s.</div></div>
+        <div class="rv"><button class="btn red rvbtn" type="button">Q3 · Should the application proceed now?</button><div class="rvbody" hidden style="color:var(--navy)">No. Do not submit before the requirement is met.</div></div>
+        <div class="rv"><button class="btn red rvbtn" type="button">Q4 · What should the counsellor advise?</button><div class="rvbody" hidden style="color:var(--navy)">Explain the 28-day rule, ask the student to wait, and prepare fresh evidence once the period is complete.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 WHAT IS CI -->
+<section class="slide hero gut" data-title="The credibility interview" data-sec="Credibility interviews" data-notes="Explain that UKVI considers the application as a whole. An interview is one part of the assessment. The student’s answers should be truthful and consistent with their documents. Source: GOV.UK.">
+  <div class="wrap">
+    <div class="kicker">Credibility interviews</div>
+    <h2>What is a credibility interview?</h2>
+    <p class="sub">UKVI uses it to assess whether a student is a genuine applicant who intends to study and comply with their visa conditions.</p>
+    <div class="grid g2">
+      <div class="col">
+        <div class="lbl" style="color:#BFCBEA">UKVI looks at</div>
+        <div class="row" style="margin-top:10px;gap:8px">
+          <span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">The course</span><span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">The institution</span><span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">Why the UK</span><span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">Academic and work history</span><span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">Finances</span><span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">Career plans</span><span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">Immigration history</span><span class="pill" style="background:transparent;color:#fff;border-color:#5C79B8">Consistency</span>
+        </div>
+        <div class="card red" style="margin-top:18px"><div class="lbl">Remember</div><div class="big" style="font-size:clamp(1.6rem,4vw,2.4rem);margin-top:6px">Not a test of memorised answers.</div></div>
+      </div>
+      <div class="col card" style="background:#fff;color:#0B1F4B">
+        <h3>The student should show</h3>
+        <ul class="ul"><li>Genuine understanding</li><li>Clear communication</li><li>Consistency with the application</li><li>Knowledge of their own circumstances</li><li>A reasonable explanation for their study plans</li></ul>
+        <p style="margin-top:14px;color:#4D5E85;font-size:.95rem">An interview is one part of the whole assessment. Answers must be truthful and match the documents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 WHY -->
+<section class="slide gut" data-title="Why students are examined closely" data-sec="Credibility interviews" data-notes="Do not teach staff to assume every student will receive an interview. The purpose of preparation is to help students understand their applications and answer honestly if UKVI interviews them. Tap each card to reveal the red flags. Source: GOV.UK.">
+  <div class="wrap">
+    <div class="kicker">Credibility interviews</div>
+    <h2>Six areas that attract closer examination</h2>
+    <p class="sub">Tap a card to flip it and see the red flags. Not every student gets an interview.</p>
+    <div class="flipgrid" id="why"></div>
+  </div>
+</section>
+
+<!-- 15 QUESTION BANK -->
+<section class="slide gut" data-title="The question bank" data-sec="Credibility interviews" data-notes="The roadmap recommends a question bank of approximately 30 to 50 questions. Group questions by topic rather than giving students a list to memorise. Use the Random question button live: it picks across all categories, then the interviewer follows up on the answer.">
+  <div class="wrap">
+    <div class="kicker">Credibility interviews</div>
+    <h2>The question bank</h2>
+    <p class="sub">Browse by topic, or draw one at random to put a volunteer in the hot seat.</p>
+    <div class="grid g2 w13">
+      <div class="col" data-tabs id="qbank"></div>
+      <div class="col out" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:260px">
+        <div><div class="lbl">Hot seat</div><div class="qq" id="hot" style="color:#fff;font-size:clamp(1.3rem,3vw,1.9rem);margin:10px 0;max-width:none">Press the button to draw a question.</div><span class="pill" id="hotcat" style="background:transparent;color:#fff;border-color:#5C79B8" hidden></span></div>
+        <button class="btn red" id="draw" type="button">Draw a random question</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 PREPARE -->
+<section class="slide gut" data-title="How students should prepare" data-sec="Credibility interviews" data-notes="Students should understand their course, institution and financial arrangements. They should not memorise scripts written by counsellors. Tick items off as you discuss them. The readiness ring fills as the checklist completes.">
+  <div class="wrap">
+    <div class="kicker">Credibility interviews</div>
+    <h2>Prepare by understanding the application</h2>
+    <div class="grid g2 w190" style="align-items:start">
+      <div class="col" data-tabs>
+        <div class="tabbar" role="tablist"><button class="tab" role="tab" data-t="c" aria-selected="true">Course</button><button class="tab" role="tab" data-t="u" aria-selected="false">University</button><button class="tab" role="tab" data-t="h" aria-selected="false">History</button><button class="tab" role="tab" data-t="f" aria-selected="false">Finances</button><button class="tab" role="tab" data-t="r" aria-selected="false">Career</button><button class="tab" role="tab" data-t="p" aria-selected="false">Personal</button></div>
+        <div class="pane card prep" data-p="c"><ul class="ticks"><li><label><input type="checkbox"><span>Read the course description</span></label></li><li><label><input type="checkbox"><span>Understand the course structure</span></label></li><li><label><input type="checkbox"><span>Know the major modules</span></label></li><li><label><input type="checkbox"><span>Understand the expected learning outcomes</span></label></li></ul></div>
+        <div class="pane card prep" data-p="u" hidden><ul class="ticks"><li><label><input type="checkbox"><span>Research the institution</span></label></li><li><label><input type="checkbox"><span>Understand why it was selected</span></label></li><li><label><input type="checkbox"><span>Review facilities and student support</span></label></li></ul></div>
+        <div class="pane card prep" data-p="h" hidden><ul class="ticks"><li><label><input type="checkbox"><span>Review previous qualifications</span></label></li><li><label><input type="checkbox"><span>Understand how they relate to the new course</span></label></li><li><label><input type="checkbox"><span>Prepare honest explanations for gaps and career changes</span></label></li></ul></div>
+        <div class="pane card prep" data-p="f" hidden><ul class="ticks"><li><label><input type="checkbox"><span>Know the tuition fee</span></label></li><li><label><input type="checkbox"><span>Know the amount already paid</span></label></li><li><label><input type="checkbox"><span>Know the outstanding balance</span></label></li><li><label><input type="checkbox"><span>Understand the sponsor’s occupation and funding arrangements</span></label></li></ul></div>
+        <div class="pane card prep" data-p="r" hidden><ul class="ticks"><li><label><input type="checkbox"><span>Identify realistic career goals</span></label></li><li><label><input type="checkbox"><span>Explain how the course supports those goals</span></label></li><li><label><input type="checkbox"><span>Understand how the qualification relates to professional development</span></label></li></ul></div>
+        <div class="pane card prep" data-p="p" hidden><ul class="ticks"><li><label><input type="checkbox"><span>Listen carefully</span></label></li><li><label><input type="checkbox"><span>Answer the question asked</span></label></li><li><label><input type="checkbox"><span>Avoid guessing</span></label></li><li><label><input type="checkbox"><span>Ask for clarification if a question is unclear</span></label></li><li><label><input type="checkbox"><span>Give truthful answers in their own words</span></label></li></ul></div>
+      </div>
+      <div class="col card navy" style="text-align:center"><div class="lbl">Readiness</div>
+        <svg viewBox="0 0 120 120" class="gauge" style="width:130px;margin:8px auto" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/><circle id="rring" cx="60" cy="60" r="50" fill="none" stroke="#FF6B7E" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .4s"/><text id="rtxt" x="60" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="26" fill="#fff">0%</text></svg>
+        <p style="font-size:.85rem;color:#DDE5F8">of all preparation items covered</p></div>
+    </div>
+    <div class="note"><b>No scripts</b>Students should understand their course, university and finances. Never memorise answers written by a counsellor.</div>
+  </div>
+</section>
+
+<!-- 17 MISTAKES -->
+<section class="slide gut" data-title="Common interview mistakes" data-sec="Credibility interviews" data-notes="Help students understand their circumstances. Do not provide false information or fabricated answers for them to memorise. Tap each weakness as the group spots it, then walk the six-step counsellor response.">
+  <div class="wrap">
+    <div class="kicker">Credibility interviews</div>
+    <h2>Spot the weakness, then respond</h2>
+    <div class="grid g2">
+      <div class="col card"><h3>Common weaknesses · tap when spotted</h3>
+        <ul class="ticks">
+          <li><label><input type="checkbox"><span>Giving memorised answers</span></label></li>
+          <li><label><input type="checkbox"><span>Information that contradicts the application</span></label></li>
+          <li><label><input type="checkbox"><span>Confusing the course title or qualification</span></label></li>
+          <li><label><input type="checkbox"><span>Unable to explain the selected modules</span></label></li>
+          <li><label><input type="checkbox"><span>Vague reasons for choosing the university</span></label></li>
+          <li><label><input type="checkbox"><span>Not understanding the tuition fee or balance</span></label></li>
+          <li><label><input type="checkbox"><span>Unclear information about the sponsor</span></label></li>
+          <li><label><input type="checkbox"><span>Unrealistic career plans</span></label></li>
+          <li><label><input type="checkbox"><span>Failing to explain previous refusals</span></label></li>
+          <li><label><input type="checkbox"><span>Guessing when the answer is unknown</span></label></li>
+        </ul>
+      </div>
+      <div class="col card navy"><h3 style="color:#fff">How the counsellor responds</h3>
+        <div class="timeline">
+          <div class="tl"><div class="nn">1</div><div>Identify the knowledge gap.</div></div>
+          <div class="tl"><div class="nn">2</div><div>Refer the student to their actual application documents.</div></div>
+          <div class="tl"><div class="nn">3</div><div>Explain the areas they need to understand.</div></div>
+          <div class="tl"><div class="nn">4</div><div>Ask follow-up questions.</div></div>
+          <div class="tl"><div class="nn">5</div><div>Conduct another mock interview.</div></div>
+          <div class="tl"><div class="nn">6</div><div>Record the improvement.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>Principle</b>Help students understand their own circumstances. Never provide false information or fabricated answers.</div>
+  </div>
+</section>
+
+<!-- 18 SCENARIO 4A -->
+<section class="slide gut" data-title="Scenario 4A: mock interview" data-sec="Credibility interviews" data-notes="Use the question bank to ask additional questions based on the student’s answers. Do not turn the exercise into a simple question-and-answer recital. Shuffle roles for each round so everyone plays every part. Use the timer for each interview.">
+  <div class="wrap">
+    <div class="kicker">Scenario 4A · Practical exercise</div>
+    <h2>Mock credibility interview</h2>
+    <p class="sub">Assess whether a student understands their course, institution, finances and future plans.</p>
+    <div class="grid g2 w12">
+      <div class="col">
+        <div class="grid g3" style="margin-top:0" id="roles"></div>
+        <div class="row" style="margin-top:12px"><button class="btn red" id="shuf" type="button">Shuffle roles</button><span class="hint">Persons A, B and C rotate.</span></div>
+        <div class="card" style="margin-top:14px"><div class="lbl">Procedure</div>
+          <ol class="ul" style="margin-top:8px;list-style:decimal"><li><b>Briefing</b>: give a fictional profile and preparation time.</li><li><b>First interview</b>: no hints or help.</li><li><b>Assessment</b>: observer scores on the 100-point sheet.</li><li><b>Feedback</b>: weak, inconsistent or unclear answers.</li><li><b>Second interview</b>: genuine knowledge, natural answers.</li><li><b>Final assessment</b>: compare and recommend.</li></ol></div>
+      </div>
+      <div class="col">
+        <div class="out" style="text-align:center"><div class="lbl">Interview timer</div><div class="timer" id="tm" style="margin:8px 0">00:00</div><div class="row" style="justify-content:center"><button class="btn red" id="tgo" type="button">Start</button><button class="btn" id="trs" type="button" style="color:#fff;border-color:#fff;background:transparent">Reset</button></div></div>
+        <div class="card" style="margin-top:14px"><div class="lbl">Starter questions</div><ul class="ul" style="margin-top:8px"><li>Why did you choose this course?</li><li>Why did you select this university?</li><li>How does the course relate to your previous education?</li><li>Who is paying for your studies?</li><li>What are your plans after completing the programme?</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 SCORER -->
+<section class="slide gut" data-title="The assessment sheet" data-sec="Credibility interviews" data-notes="This 100-point score is a WhiteRock internal training tool. It is not an official UKVI scoring method. Observers score during Scenario 4A. Move the sliders to demonstrate, then compare the first and second interview.">
+  <div class="wrap">
+    <div class="kicker">Credibility interviews</div>
+    <h2>Score the mock interview</h2>
+    <p class="sub">Internal training assessment, 100 points. Not an official UKVI scoring method.</p>
+    <div class="grid g2 w13">
+      <div class="col card" id="scorer"></div>
+      <div class="col out"><div class="lbl">Total</div>
+        <svg viewBox="0 0 120 120" class="gauge" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/><circle id="gring" cx="60" cy="60" r="50" fill="none" stroke="#FF6B7E" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .35s"/><text id="gtxt" x="60" y="66" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="30" fill="#fff">0</text><text x="60" y="84" text-anchor="middle" font-size="10" fill="#BFCBEA">out of 100</text></svg>
+        <div class="bands" id="bands"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 REFUSALS -->
+<section class="slide gut" data-title="Common refusal reasons" data-sec="Refusals and dependants" data-notes="Staff must read the actual refusal letter before advising a student. Do not assume every refusal is caused by the same problem. UKVI’s caseworker guidance identifies the relevant Student route requirements and explains how credibility and document verification are assessed. Source: GOV.UK caseworker guidance.">
+  <div class="wrap">
+    <div class="kicker">Refusals and dependants</div>
+    <h2>Why applications are refused</h2>
+    <p class="sub">An application may be refused when one or more Student route requirements are not met. Open each area.</p>
+    <div style="margin-top:20px">
+      <details class="acc" open><summary><span class="n">1</span>Financial requirement</summary><div class="in"><ul class="ul"><li>Insufficient funds</li><li>Incorrect maintenance calculation</li><li>Failure to meet the 28-day holding period</li><li>Evidence that does not meet the requirements</li></ul></div></details>
+      <details class="acc"><summary><span class="n">2</span>CAS problems</summary><div class="in"><ul class="ul"><li>Invalid or withdrawn CAS</li><li>Incorrect course information</li><li>CAS details that do not support the application</li></ul></div></details>
+      <details class="acc"><summary><span class="n">3</span>Supporting documents</summary><div class="in"><ul class="ul"><li>Missing required documents</li><li>Documents that cannot be verified</li><li>False or misleading information</li></ul></div></details>
+      <details class="acc"><summary><span class="n">4</span>Genuine student concerns</summary><div class="in"><ul class="ul"><li>Weak understanding of the selected course</li><li>Unclear reasons for choosing the institution</li><li>Inconsistent academic or employment history</li><li>Unconvincing study and career plans</li></ul></div></details>
+      <details class="acc"><summary><span class="n">5</span>Other eligibility issues</summary><div class="in"><ul class="ul"><li>English language requirement not met</li><li>Missing TB certificate where required</li><li>Missing ATAS certificate where required</li><li>Other immigration requirements not met</li></ul></div></details>
+    </div>
+    <div class="note"><b>Read the letter</b>Never assume every refusal has the same cause. Read the actual refusal letter before advising.</div>
+  </div>
+</section>
+
+<!-- 21 REVIEW REFUSAL -->
+<section class="slide gut" data-title="How to review a refusal" data-sec="Refusals and dependants" data-notes="A fresh application does not automatically resolve a previous refusal. The applicant must address the actual reasons for the earlier decision. Click through the five steps.">
+  <div class="wrap" data-tabs data-stepper>
+    <div class="kicker">Refusals and dependants</div>
+    <h2>Review a refusal in five steps</h2>
+    <div class="tabbar" role="tablist" style="margin-top:16px"><button class="tab" role="tab" data-t="1" aria-selected="true"><b>1</b>Obtain</button><button class="tab" role="tab" data-t="2" aria-selected="false"><b>2</b>Identify grounds</button><button class="tab" role="tab" data-t="3" aria-selected="false"><b>3</b>Compare</button><button class="tab" role="tab" data-t="4" aria-selected="false"><b>4</b>Find the issue</button><button class="tab" role="tab" data-t="5" aria-selected="false"><b>5</b>Next step</button></div>
+    <div class="card" style="margin-top:12px;min-height:230px">
+      <div class="pane" data-p="1" style="margin:0"><h3>Obtain the refusal decision</h3><ul class="ul"><li>Request the complete refusal letter.</li><li>Confirm the applicant’s details.</li><li>Identify the application reference.</li></ul></div>
+      <div class="pane" data-p="2" hidden style="margin:0"><h3>Identify the refusal grounds</h3><ul class="ul"><li>Financial requirement</li><li>CAS or course eligibility</li><li>Supporting documents</li><li>Credibility concerns</li><li>Immigration history</li><li>Other suitability requirements</li></ul></div>
+      <div class="pane" data-p="3" hidden style="margin:0"><h3>Compare the refusal with the application</h3><ul class="ul"><li>Review the visa application form, CAS and financial evidence.</li><li>Review the relevant supporting documents.</li><li>Compare the student’s answers with the application information.</li></ul></div>
+      <div class="pane" data-p="4" hidden style="margin:0"><h3>Identify the underlying issue</h3><ul class="ul"><li>Was information missing?</li><li>Was evidence insufficient?</li><li>Was information inconsistent?</li><li>Did the applicant misunderstand a question?</li><li>Was there a genuine eligibility problem?</li></ul></div>
+      <div class="pane" data-p="5" hidden style="margin:0"><h3>Recommend the appropriate next step</h3><ul class="ul"><li>Correct the issue where possible.</li><li>Obtain missing evidence.</li><li>Seek professional guidance where necessary.</li><li>Review whether a fresh application is suitable.</li><li>Explain the risks before proceeding.</li></ul></div>
+    </div>
+    <div class="stepnav"><button class="btn" type="button" data-step="-1">← Back</button><button class="btn red" type="button" data-step="1">Next step →</button></div>
+    <div class="note"><b>Important</b>A fresh application does not automatically resolve a refusal. The applicant must address the actual reasons.</div>
+  </div>
+</section>
+
+<!-- 22 DEPENDANTS -->
+<section class="slide gut" data-title="Who can bring dependants?" data-sec="Refusals and dependants" data-notes="Use Emeka’s Scenario 4B to demonstrate why staff must check dependant eligibility before promising a spouse or child an accompanying visa. A taught MSc is not automatically eligible. The checker follows the rules in your notes dated 10 December 2026. Recheck the rules before the June 2027 session. Source: GOV.UK Student visa family members page.">
+  <div class="wrap">
+    <div class="kicker">Refusals and dependants</div>
+    <h2>Who can bring dependants?</h2>
+    <p class="sub">A dependant is generally a husband, wife or civil partner, an eligible unmarried partner, or a qualifying child under 18. Not every student can bring them. Try a profile.</p>
+    <div class="grid g2">
+      <div class="col card">
+        <div class="field"><label for="dsp">Funding</label><select id="dsp"><option value="self">Self-funded or other sponsor</option><option value="gov">Government-sponsored</option></select></div>
+        <div class="field" style="margin-top:10px"><label for="dty">Course</label><select id="dty"><option value="taught">Taught postgraduate (e.g. MSc, level 7)</option><option value="res">PhD, doctorate or research-based higher degree</option><option value="oth">Undergraduate or below level 7</option></select></div>
+        <div class="grid g2" style="margin-top:10px">
+          <div class="field"><label for="ddu">Course length (months)</label><input type="number" id="ddu" value="12" min="1" max="72"></div>
+          <div class="field"><label for="dst">Course start date</label><input type="date" id="dst" value="2027-09-22"></div>
+        </div>
+        <p class="hint" style="margin-top:8px">Assumes full-time study.</p>
+      </div>
+      <div class="col">
+        <div class="verdict no" id="dpv" aria-live="polite"></div>
+        <div class="card" style="margin-top:12px"><div class="lbl">Always verify</div><div class="row" style="margin-top:8px;gap:6px"><span class="pill">Course level</span><span class="pill">Course type</span><span class="pill">Duration</span><span class="pill">Start date</span><span class="pill">Sponsorship category</span><span class="pill">Relationship evidence</span><span class="pill">Extra funds for dependants</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 CASE FILES -->
+<section class="slide gut" data-title="Case files" data-sec="Case studies" data-notes="Eight anonymised case scenarios, not claims about specific students. Open a case, have staff answer the questions in pairs, then reveal the expected learning. The Random case button picks one for you. Keep all real student information anonymised. The full detail also belongs in the separate facilitator pack.">
+  <div class="wrap">
+    <div class="kicker">Case studies</div>
+    <h2>Eight case files</h2>
+    <p class="sub">Open a file, discuss the questions in pairs, then reveal the expected learning.</p>
+    <div class="row" style="margin-top:12px"><button class="btn red" id="rcase" type="button">Random case</button><span class="hint" id="cseen">0 of 8 opened</span></div>
+    <div class="cases"><div class="caselist" id="clist"></div><div class="casepanel folder" id="cpanel"></div></div>
+  </div>
+</section>
+
+<!-- 24 EMEKA -->
+<section class="slide gut" data-title="Scenario 4B: Emeka" data-sec="Case studies" data-notes="Give one staff member the role of Emeka and another the role of the counsellor. Let the rest of the group assess the advice given. Expected outcome: Emeka should not submit immediately on a 10-day financial history. Under the rules in your notes, an ordinary taught MSc starting after 1 January 2024 does not qualify for dependants unless another eligible category applies. Answers to the discussion questions are suggested and should be verified.">
+  <div class="wrap">
+    <div class="kicker">Scenario 4B · Role-play</div>
+    <h2>Emeka’s rushed visa application</h2>
+    <div class="grid g2">
+      <div class="col">
+        <div class="card navy"><div class="lbl">Student profile</div><h3 style="color:#fff;margin:6px 0 10px">Emeka</h3><ul class="ul"><li>Has received his CAS.</li><li>His father is sponsoring his education.</li><li>His father transferred the funds <b>10 days ago</b>.</li><li>Wants to apply immediately.</li><li>Also wants to bring his wife.</li></ul></div>
+        <div class="card" style="margin-top:14px"><h3>Counsellor’s task · tick as done</h3>
+          <ul class="ticks"><li><label><input type="checkbox"><span>Review the financial arrangement</span></label></li><li><label><input type="checkbox"><span>Explain the 28-day holding period</span></label></li><li><label><input type="checkbox"><span>Check whether the financial evidence is acceptable</span></label></li><li><label><input type="checkbox"><span>Review the sponsor’s supporting documents</span></label></li><li><label><input type="checkbox"><span>Establish whether the course qualifies for dependants</span></label></li><li><label><input type="checkbox"><span>Check whether a TB certificate is required</span></label></li><li><label><input type="checkbox"><span>Advise Emeka on the next steps</span></label></li></ul></div>
+      </div>
+      <div class="col">
+        <div class="card"><h3>Discussion · reveal each answer</h3>
+          <div class="rv"><button class="btn rvbtn" type="button">What are the two main problems?</button><div class="rvbody" hidden>The funds were held for only 10 of 28 days, and a taught MSc does not automatically qualify for dependants.</div></div>
+          <div class="rv"><button class="btn rvbtn" type="button">What should the counsellor verify first?</button><div class="rvbody" hidden>The remaining financial evidence, the sponsor’s documents, the course type and start date for dependants, and whether a TB certificate is needed.</div></div>
+          <div class="rv"><button class="btn rvbtn" type="button">What documents should Emeka provide?</button><div class="rvbody" hidden>Statements covering the full 28 days, his father’s written consent, relationship evidence, passport, CAS, and a TB certificate if required.</div></div>
+          <div class="rv"><button class="btn rvbtn" type="button">What should he be told about his wife?</button><div class="rvbody" hidden>Do not promise anything. Check dependant eligibility against current rules first. A taught MSc starting after 1 January 2024 does not qualify unless another eligible category applies.</div></div>
+          <div class="rv"><button class="btn rvbtn" type="button">What if he applies too early?</button><div class="rvbody" hidden>The application risks refusal because the financial requirement is not met. A refusal then has to be explained in any future application.</div></div>
+        </div>
+        <div class="note"><b>Expected outcome</b>Do not advise Emeka to submit now. Explain the 28-day rule, verify the evidence, and check dependant eligibility before any promise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 QUIZ -->
+<section class="slide gut" data-title="Quiz time" data-sec="Quiz" data-notes="Ten-question knowledge check on the UK visa sections. Samuel adds the destination questions so the full quiz covers both parts. Answer key: 1 Confirmation of Acceptance for Studies. 2 UKVI. 3 28 consecutive days. 4 Within 31 days before the application date. 5 No. 6 Account ownership, availability of funds, relationship evidence, written consent and holding period. 7 To help UKVI assess whether the applicant is a genuine student. 8 No. Understand and answer truthfully in their own words. 9 No. Must meet current dependant rules. 10 Obtain and examine the refusal letter, identify reasons, decide whether the issues have been addressed.">
+  <div class="wrap">
+    <div class="kicker">Quiz · Part 1 UK visa</div>
+    <h2 style="margin-bottom:16px">Quiz time</h2>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 26 FINAL -->
+<section class="slide hero gut" data-title="Counsellor responsibilities" data-sec="Close" data-notes="Close with the key message: WhiteRock counsellors must give accurate information, verify documents, identify application weaknesses and help students understand their responsibilities. Never guarantee visa approval or encourage students to submit inaccurate information.">
+  <div class="wrap" data-tabs>
+    <div class="kicker">Key takeaways</div>
+    <h2>Responsibilities of a WhiteRock visa counsellor</h2>
+    <div class="tabbar" role="tablist" style="margin-top:16px"><button class="tab" role="tab" data-t="1" aria-selected="true" style="background:transparent;color:#fff;border-color:#5C79B8">Before submitting</button><button class="tab" role="tab" data-t="2" aria-selected="false" style="background:transparent;color:#fff;border-color:#5C79B8">Before the interview</button><button class="tab" role="tab" data-t="3" aria-selected="false" style="background:transparent;color:#fff;border-color:#5C79B8">After a refusal</button></div>
+    <div class="pane card paper" data-p="1"><ul class="ticks"><li><label><input type="checkbox"><span>Check the student’s eligibility</span></label></li><li><label><input type="checkbox"><span>Verify the CAS</span></label></li><li><label><input type="checkbox"><span>Review the financial evidence</span></label></li><li><label><input type="checkbox"><span>Check the 28-day holding period</span></label></li><li><label><input type="checkbox"><span>Confirm sponsor documentation</span></label></li><li><label><input type="checkbox"><span>Check TB and other applicable requirements</span></label></li><li><label><input type="checkbox"><span>Review all details for consistency</span></label></li></ul></div>
+    <div class="pane card paper" data-p="2" hidden><ul class="ticks"><li><label><input type="checkbox"><span>Help students understand their course</span></label></li><li><label><input type="checkbox"><span>Review their institution choice</span></label></li><li><label><input type="checkbox"><span>Check their financial knowledge</span></label></li><li><label><input type="checkbox"><span>Review academic and employment history</span></label></li><li><label><input type="checkbox"><span>Conduct mock interviews</span></label></li><li><label><input type="checkbox"><span>Identify weaknesses and recommend more preparation</span></label></li></ul></div>
+    <div class="pane card paper" data-p="3" hidden><ul class="ticks"><li><label><input type="checkbox"><span>Review the refusal letter</span></label></li><li><label><input type="checkbox"><span>Identify the specific refusal grounds</span></label></li><li><label><input type="checkbox"><span>Compare the decision with the submitted evidence</span></label></li><li><label><input type="checkbox"><span>Advise on the appropriate next step</span></label></li></ul></div>
+    <div class="card red" style="margin-top:16px"><div class="lbl">Key message</div><p style="font-size:1.1rem;margin-top:6px"><b>Give accurate information. Verify documents. Find the weak points. Help students understand their own responsibilities.</b> Never guarantee visa approval or encourage inaccurate information.</p></div>
+  </div>
+</section>
+
+<!-- 27 SOURCES -->
+<section class="slide gut" data-title="Sources and rechecks" data-sec="Close" data-notes="Before 11 June 2027, recheck every figure and rule against the official pages, and log the date in your visa rule updates log. Figures in this deck come from your notes dated 10 December 2026: maintenance £1,570 London and £1,203 outside London per month up to 9 months, IHS £776 per year, application fee £558, and the dependant rules.">
+  <div class="wrap">
+    <div class="kicker">Before you present</div>
+    <h2>Official sources and rechecks</h2>
+    <div class="grid g2">
+      <div class="col"><div class="lbl" style="margin-bottom:8px">Official sources</div>
+        <div class="src">
+          <a href="https://www.gov.uk/student-visa" target="_blank" rel="noopener">UK Student visa overview <span>↗</span></a>
+          <a href="https://www.gov.uk/student-visa/money" target="_blank" rel="noopener">Financial requirements <span>↗</span></a>
+          <a href="https://www.gov.uk/student-visa/documents-you-must-provide" target="_blank" rel="noopener">Required documents <span>↗</span></a>
+          <a href="https://www.gov.uk/student-visa/family-members" target="_blank" rel="noopener">Student dependants <span>↗</span></a>
+          <a href="https://www.gov.uk/tb-test-visa/tb-test-visa" target="_blank" rel="noopener">TB testing requirements <span>↗</span></a>
+          <a href="https://www.gov.uk/healthcare-immigration-application/how-much-pay" target="_blank" rel="noopener">Immigration Health Surcharge <span>↗</span></a>
+          <a href="https://www.gov.uk/government/publications/student-route-caseworker-guidance/student-and-child-student" target="_blank" rel="noopener">Student caseworker guidance <span>↗</span></a>
+        </div></div>
+      <div class="col"><div class="card navy"><div class="lbl">Recheck before 11 June 2027</div>
+        <ul class="ticks" style="margin-top:10px"><li><label><input type="checkbox"><span>Maintenance: £1,570 London, £1,203 outside, up to 9 months</span></label></li><li><label><input type="checkbox"><span>IHS: £776 per year</span></label></li><li><label><input type="checkbox"><span>Application fee: £558</span></label></li><li><label><input type="checkbox"><span>Dependant rules and the 1 January 2024 change</span></label></li><li><label><input type="checkbox"><span>28-day and 31-day financial rules</span></label></li><li><label><input type="checkbox"><span>TB country list and approved clinics</span></label></li><li><label><input type="checkbox"><span>Compliance sign-off for Russia and Northern Cyprus</span></label></li></ul></div>
+        <div class="note navyn"><b>Figures</b>All figures were taken from your notes of 10 December 2026. Confirm each one on the official page and record the date in your rule updates log.</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="notes" id="notes" hidden role="region" aria-label="Presenter notes"><div class="in"><div class="lbl">Presenter notes · slide <span id="nn"></span></div><p id="ntext" style="margin-top:6px"></p></div></div>
+
+<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="All slides"><nav><div class="row" style="justify-content:space-between"><h3>All slides</h3><button class="icobtn" id="mclose" type="button">Close</button></div><div id="mlist"></div></nav></div>
+
+<footer class="bot gut">
+  <button class="navbtn" id="prev" type="button">← Back</button>
+  <div style="text-align:center"><div class="counter" id="count">1 / 27</div><div class="hint">← → keys · N notes · M menu</div></div>
+  <button class="navbtn next" id="next" type="button">Next →</button>
+</footer>
+
+<script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var deck=$('#deck'), slides=$$('.slide'), N=slides.length, cur=0;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmt(n){return '£'+Math.round(n).toLocaleString('en-GB')}
+
+/* ---------- navigation ---------- */
+function go(i,instant){
+  i=Math.max(0,Math.min(N-1,i));
+  slides[i].scrollIntoView({behavior:(instant||reduce)?'auto':'smooth',inline:'start',block:'nearest'});
+  setCur(i);
+}
+function setCur(i){
+  cur=i;
+  $('#count').textContent=(i+1)+' / '+N;
+  $('#pfill').style.width=((i+1)/N*100)+'%';
+  $('#prev').disabled=i===0; $('#next').disabled=i===N-1;
+  $('#secname').textContent=slides[i].getAttribute('data-sec')+' · '+slides[i].getAttribute('data-title');
+  $('#nn').textContent=(i+1);
+  $('#ntext').textContent=slides[i].getAttribute('data-notes')||'No notes for this slide.';
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+  $$('#mlist .it').forEach(function(b,k){b.classList.toggle('cur',k===i)});
+}
+var raf;
+deck.addEventListener('scroll',function(){
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(function(){
+    var i=Math.round(deck.scrollLeft/deck.clientWidth);
+    if(i!==cur&&i>=0&&i<N)setCur(i);
+  });
+});
+$('#prev').addEventListener('click',function(){go(cur-1)});
+$('#next').addEventListener('click',function(){go(cur+1)});
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g)go(+g.getAttribute('data-go')-1);
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target, tag=t&&t.tagName;
+  if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(N-1)}
+  else if(e.key==='n'||e.key==='N'){toggleNotes()}
+  else if(e.key==='m'||e.key==='M'){toggleMenu(true)}
+  else if(e.key==='Escape'){toggleMenu(false)}
+});
+function hashIndex(){var m=/^#slide-(\d+)$/.exec(location.hash||'');return m?+m[1]-1:0}
+window.addEventListener('hashchange',function(){var i=hashIndex();if(i!==cur)go(i,true)});
+
+/* menu, notes, theme */
+var mlist=$('#mlist'),lastSec='';
+slides.forEach(function(s,i){
+  var sec=s.getAttribute('data-sec');
+  if(sec!==lastSec){var g=document.createElement('div');g.className='grp';g.textContent=sec;mlist.appendChild(g);lastSec=sec}
+  var b=document.createElement('button');b.type='button';b.className='it';
+  b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.lastChild.textContent=s.getAttribute('data-title');
+  b.addEventListener('click',function(){toggleMenu(false);go(i)});
+  mlist.appendChild(b);
+});
+function toggleMenu(on){$('#menu').hidden=!on;if(on){var c=$('#mlist .it.cur');if(c)c.scrollIntoView({block:'center'})}}
+$('#bmenu').addEventListener('click',function(){toggleMenu(true)});
+$('#mclose').addEventListener('click',function(){toggleMenu(false)});
+$('#menu').addEventListener('click',function(e){if(e.target===this)toggleMenu(false)});
+function toggleNotes(){var n=$('#notes');n.hidden=!n.hidden;$('#bnotes').setAttribute('aria-pressed',String(!n.hidden))}
+$('#bnotes').addEventListener('click',toggleNotes);
+$('#btheme').addEventListener('click',function(){
+  var r=document.documentElement,d=r.getAttribute('data-theme');
+  var sysDark=matchMedia('(prefers-color-scheme: dark)').matches;
+  var isDark=d?d==='dark':sysDark;
+  r.setAttribute('data-theme',isDark?'light':'dark');
+});
+
+/* ---------- generic: tabs, steppers, ticks, reveals, flips ---------- */
+$$('[data-tabs]').forEach(function(box){
+  var tabs=$$('.tab',box).filter(function(t){return t.closest('[data-tabs]')===box});
+  var panes=$$('.pane',box).filter(function(p){return p.closest('[data-tabs]')===box});
+  function show(k){
+    tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.getAttribute('data-t')===k))});
+    panes.forEach(function(p){p.hidden=p.getAttribute('data-p')!==k});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-t'))})});
+  box._show=show; box._tabs=tabs;
+  $$('[data-step]',box).forEach(function(b){
+    b.addEventListener('click',function(){
+      var idx=0;tabs.forEach(function(t,i){if(t.getAttribute('aria-selected')==='true')idx=i});
+      idx=Math.max(0,Math.min(tabs.length-1,idx+(+b.getAttribute('data-step'))));
+      show(tabs[idx].getAttribute('data-t'));
+    });
+  });
+});
+$$('.ticks').forEach(function(ul){
+  if(ul.id==='tbq')return;
+  var inputs=$$('input',ul);
+  var m=document.createElement('div');m.className='meter';
+  m.innerHTML='<span></span><div class="bar"><i></i></div>';
+  ul.parentNode.insertBefore(m,ul);
+  function upd(){
+    var d=inputs.filter(function(x){return x.checked}).length;
+    m.firstChild.textContent=d+'/'+inputs.length;
+    $('i',m).style.width=(d/inputs.length*100)+'%';
+    m.classList.toggle('full',d===inputs.length);
+    if(ul.closest('.prep'))prepUpd();
+  }
+  inputs.forEach(function(x){x.addEventListener('change',upd)});
+  upd();
+});
+function prepUpd(){
+  var all=$$('.prep input'),d=all.filter(function(x){return x.checked}).length;
+  var p=all.length?d/all.length:0;
+  $('#rring').style.strokeDashoffset=314.16*(1-p);
+  $('#rtxt').textContent=Math.round(p*100)+'%';
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.rvbtn');
+  if(b){var body=b.nextElementSibling;body.hidden=!body.hidden;b.setAttribute('aria-expanded',String(!body.hidden))}
+  var f=e.target.closest('.flip');
+  if(f)f.classList.toggle('on');
+});
+
+/* ---------- TB helper ---------- */
+(function(){
+  var q=$$('#tbq input'),out=$('#tbres');
+  function upd(){
+    var s={};q.forEach(function(x){s[x.getAttribute('data-tb')]=x.checked});
+    var n=q.filter(function(x){return x.checked}).length;
+    if(n===0){out.className='verdict mid';out.innerHTML='Tick the facts above.';return}
+    if(s.stay&&s.lived&&s.recent){out.className='verdict no';out.innerHTML='A TB certificate is generally required.<span>Use a Home Office-approved clinic and check the certificate is valid before submitting.</span>';return}
+    out.className='verdict yes';
+    out.innerHTML='Not required on these facts. Confirm before advising.<span>All three conditions must apply. Check the official country list and the student’s full residence history.</span>';
+  }
+  q.forEach(function(x){x.addEventListener('change',upd)});upd();
+})();
+
+/* ---------- IHS ---------- */
+(function(){
+  var r=$('#ihs');
+  function upd(){
+    var m=+r.value,y=Math.floor(m/12),rem=m%12,add=0,why='';
+    if(rem===0)add=0;else if(rem<=6)add=0.5;else add=1;
+    var yrs=y+add,total=yrs*776;
+    $('#ihs-m').textContent=m;
+    $('#ihs-out').textContent=fmt(total);
+    why=y+' full year'+(y===1?'':'s')+(rem?' + '+rem+' month'+(rem===1?'':'s')+(rem<=6?' (counts as half a year)':' (counts as a full year)'):'')+' → '+yrs+' × £776';
+    $('#ihs-why').textContent=why;
+  }
+  r.addEventListener('input',upd);upd();
+})();
+
+/* ---------- finance calculator ---------- */
+(function(){
+  var rate=1203;
+  $$('#loc button').forEach(function(b){b.addEventListener('click',function(){
+    $$('#loc button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');rate=+b.getAttribute('data-v');upd();
+  })});
+  function upd(){
+    var mo=+$('#fmon').value,fee=Math.max(0,+$('#ffee').value||0),paid=Math.max(0,+$('#fpaid').value||0);
+    var bal=Math.max(0,fee-paid),main=rate*Math.min(9,mo),tot=bal+main;
+    $('#fm').textContent=mo;$('#fbal').textContent=fmt(bal);$('#fmain').textContent=fmt(main);$('#ftot').textContent=fmt(tot);
+    var p=tot?bal/tot*100:0;$('#s1').style.width=p+'%';$('#s2').style.width=(100-p)+'%';
+  }
+  ['fmon','ffee','fpaid'].forEach(function(id){$('#'+id).addEventListener('input',upd)});upd();
+})();
+
+/* ---------- 28-day calculator ---------- */
+(function(){
+  var g=$('#dgrid');for(var i=0;i<28;i++){g.appendChild(document.createElement('i'))}
+  var DAY=86400000;
+  function P(v){var a=v.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+  function S(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function L(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+  function upd(){
+    var f=$('#dfunds').value,a=$('#dapp').value;if(!f||!a)return;
+    var fd=P(f),ad=P(a),held=Math.round((ad-fd)/DAY);
+    var early=new Date(fd.getTime()+28*DAY),late=new Date(early.getTime()+31*DAY);
+    $('#dearly').textContent=L(early);$('#dlate').textContent=L(late);
+    var shown=Math.max(0,Math.min(28,held));
+    $('#dn').textContent=Math.max(0,held);
+    $$('#dgrid i').forEach(function(x,i){x.classList.toggle('on',i<shown)});
+    $('#dgrid').classList.toggle('ok',held>=28);
+    var v=$('#dver');
+    if(held<0){v.className='verdict mid';v.innerHTML='The application date is before the funds arrived.<span>Check the dates.</span>';return}
+    if(held<28){v.className='verdict no';v.innerHTML='Not yet. '+(28-held)+' more day'+(28-held===1?'':'s')+' needed.<span>Earliest sensible application date: '+L(early)+'. Do not apply early.</span>'}
+    else if(ad>late){v.className='verdict mid';v.innerHTML='28 days met, but the evidence may now be too old.<span>The 28-day period must end within 31 days before applying. Get a fresh statement.</span>'}
+    else{v.className='verdict yes';v.innerHTML='28 days held and evidence within the window.<span>Still check the balance never dipped below the required amount.</span>'}
+  }
+  ['dfunds','dapp'].forEach(function(id){$('#'+id).addEventListener('input',upd)});
+  $('#d10').addEventListener('click',function(){$('#dfunds').value='2027-05-20';$('#dapp').value='2027-05-30';upd()});
+  $('#d28').addEventListener('click',function(){var fd=P($('#dfunds').value);$('#dapp').value=S(new Date(fd.getTime()+28*DAY));upd()});
+  upd();
+})();
+
+/* ---------- why flip cards ---------- */
+(function(){
+  var W=[
+   ['Course choice',['Cannot explain why they chose the course','Little link to previous education or career plans']],
+   ['Institution choice',['Has not researched the university','Cannot explain why they chose it']],
+   ['Academic background',['Cannot explain previous qualifications','Unexplained gaps or changes in direction']],
+   ['Financial arrangements',['Does not understand who is sponsoring them','Cannot explain how the balance will be paid']],
+   ['Immigration history',['Previous refusals or immigration issues','Inconsistent information about earlier applications']],
+   ['Future plans',['Cannot explain how the course relates to career plans']]];
+  $('#why').innerHTML=W.map(function(w,i){
+    return '<button class="flip" type="button" aria-label="Flip card: '+w[0]+'"><div class="f"><span class="n">'+(i+1)+'</span><div><small>Tap to flip</small><h3>'+w[0]+'</h3></div></div><div class="b"><div class="lbl">Red flags</div><ul class="ul" style="margin-top:8px">'+w[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></button>';
+  }).join('');
+})();
+
+/* ---------- question bank ---------- */
+(function(){
+  var Q=[
+   ['Course',['Why did you choose this course?','What modules will you study?','Which modules interest you most?','How does the course relate to your previous qualification?','What skills do you expect to gain?']],
+   ['University',['Why did you choose this university?','Which other universities did you consider?','What facilities or academic support influenced your decision?','Where is the institution located?','What do you know about the institution?']],
+   ['Country',['Why do you want to study in the UK?','Why not study the same course in your home country?','What do you understand about studying and living in the UK?']],
+   ['Background',['What did you study previously?','What were your responsibilities in your previous job?','How has your experience prepared you for this course?','Why are you returning to education now?']],
+   ['Finances',['Who is sponsoring your education?','What does your sponsor do?','How much is your tuition fee?','How much have you paid?','How do you intend to pay the outstanding balance?']],
+   ['Career',['What do you intend to do after graduation?','How will the qualification support your career?','What type of role do you intend to pursue?']],
+   ['Immigration',['Have you received a visa refusal before?','Have you travelled outside your country?','Have you previously applied for a UK visa?']]];
+  var box=$('#qbank');
+  var h='<div class="tabbar" role="tablist">'+Q.map(function(c,i){return '<button class="tab" role="tab" data-t="'+i+'" aria-selected="'+(i===0)+'">'+c[0]+'</button>'}).join('')+'</div>';
+  h+=Q.map(function(c,i){return '<div class="pane card" data-p="'+i+'"'+(i?' hidden':'')+'><ul class="ul">'+c[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+  box.innerHTML=h;
+  // re-bind tabs for dynamic content
+  var tabs=$$('.tab',box),panes=$$('.pane',box);
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',String(x===t))});
+    panes.forEach(function(p){p.hidden=p.getAttribute('data-p')!==t.getAttribute('data-t')});
+  })});
+  var all=[];Q.forEach(function(c){c[1].forEach(function(q){all.push([c[0],q])})});
+  var last=-1;
+  $('#draw').addEventListener('click',function(){
+    var k;do{k=Math.floor(Math.random()*all.length)}while(k===last&&all.length>1);last=k;
+    $('#hot').textContent=all[k][1];var p=$('#hotcat');p.textContent=all[k][0];p.hidden=false;
+  });
+})();
+
+/* ---------- roles & timer ---------- */
+(function(){
+  var R=[['Interviewer','Asks questions without hints.','navy'],['Student','Answers using genuine knowledge.','red'],['Observer','Scores on the 100-point sheet.','']];
+  var P=['Person A','Person B','Person C'],off=0;
+  function draw(){
+    $('#roles').innerHTML=R.map(function(r,i){
+      var cls=r[2]==='navy'?'card navy':r[2]==='red'?'card red':'card';
+      return '<div class="'+cls+'" style="margin-top:0"><div class="lbl">'+P[(i+off)%3]+'</div><h3 style="margin:6px 0 4px">'+r[0]+'</h3><p style="font-size:.88rem;opacity:.9">'+r[1]+'</p></div>';
+    }).join('');
+  }
+  draw();
+  $('#shuf').addEventListener('click',function(){off=(off+1)%3;draw()});
+  var s=0,iv=null,go=$('#tgo');
+  function show(){$('#tm').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2)}
+  go.addEventListener('click',function(){
+    if(iv){clearInterval(iv);iv=null;go.textContent='Resume'}
+    else{iv=setInterval(function(){s++;show()},1000);go.textContent='Pause'}
+  });
+  $('#trs').addEventListener('click',function(){clearInterval(iv);iv=null;s=0;show();go.textContent='Start'});
+})();
+
+/* ---------- scorer ---------- */
+(function(){
+  var A=[['Course knowledge',20,14],['University knowledge',15,10],['Academic and employment background',15,11],['Financial understanding',15,10],['Career plans',15,10],['Communication and clarity',10,7],['Consistency and credibility',10,7]];
+  var B=[['80–100','Strong preparation',80],['70–79','Reasonable preparation',70],['50–69','More preparation needed',50],['Below 50','Significant gaps',0]];
+  $('#scorer').innerHTML='<div style="display:grid;gap:12px">'+A.map(function(a,i){return '<div class="sc"><label for="sc'+i+'">'+a[0]+'</label><output id="so'+i+'"></output><input type="range" id="sc'+i+'" min="0" max="'+a[1]+'" value="'+a[2]+'"></div>'}).join('')+'</div>';
+  $('#bands').innerHTML=B.map(function(b){return '<div><span>'+b[0]+'</span><span>'+b[1]+'</span></div>'}).join('');
+  function upd(){
+    var t=0;A.forEach(function(a,i){var v=+$('#sc'+i).value;t+=v;$('#so'+i).textContent=v+' / '+a[1]});
+    $('#gtxt').textContent=t;$('#gring').style.strokeDashoffset=314.16*(1-t/100);
+    var bi=3;for(var i=0;i<B.length;i++){if(t>=B[i][2]){bi=i;break}}
+    $$('#bands div').forEach(function(d,i){d.classList.toggle('on',i===bi)});
+  }
+  A.forEach(function(a,i){$('#sc'+i).addEventListener('input',upd)});upd();
+})();
+
+/* ---------- dependants checker ---------- */
+(function(){
+  function upd(){
+    var sp=$('#dsp').value,ty=$('#dty').value,du=+$('#ddu').value||0,st=$('#dst').value;
+    var d=$('#dpv'),ok=false,why='';
+    var after2024=st&&st>='2024-01-01';
+    if(sp==='gov'&&du>6){ok=true;why='Government-sponsored student on a course longer than six months.'}
+    else if(ty!=='oth'&&du>=9){
+      if(!after2024){ok=true;why='Full-time postgraduate course at level 7 or above, at least nine months, starting before 1 January 2024.'}
+      else if(ty==='res'){ok=true;why='PhD, doctorate or research-based higher degree, at least nine months, starting on or after 1 January 2024.'}
+      else{why='Taught postgraduate courses starting on or after 1 January 2024 do not qualify on their own.'}
+    }
+    else if(ty==='oth'){why='The course is not a postgraduate course at level 7 or above, and no government sponsorship applies.'}
+    else{why='The course is too short for the postgraduate route (nine months needed), and no government sponsorship applies.'}
+    if(ok){d.className='verdict yes';d.innerHTML='May qualify to bring dependants.<span>'+why+' Still verify the relationship evidence and extra funds.</span>'}
+    else{d.className='verdict no';d.innerHTML='Does not appear to qualify.<span>'+why+' Do not promise a dependant visa. Verify against current rules.</span>'}
+  }
+  ['dsp','dty','ddu','dst'].forEach(function(id){$('#'+id).addEventListener('input',upd);$('#'+id).addEventListener('change',upd)});upd();
+})();
+
+/* ---------- case files ---------- */
+(function(){
+  var C=[
+   ['Financial','Holding period not met','A student has received a CAS and has sufficient funds. The funds entered the account only 10 days before the intended visa application.',['Does the student meet the financial requirement?','What does the 28-day rule require?','What should the counsellor advise?','When should the student prepare the financial evidence again?'],'Staff should recognise the holding-period problem and advise the student to wait until the requirement is met.'],
+   ['Financial','Parent is sponsoring','A student intends to use their father’s bank account to demonstrate the required funds.',['What evidence should establish the relationship?','Who owns the bank account?','Is the money immediately accessible?','What written consent is required?','Does the account meet the 28-day requirement?'],'Staff should understand the requirements for using a parent’s funds and check the supporting evidence.'],
+   ['Financial','Spouse on a taught Master’s','A student has an offer for a taught Master’s programme and intends to bring their spouse to the UK.',['Does the course qualify for dependants?','Is it a taught or research-based programme?','What is the course level and duration?','Does the student qualify under another eligible category?'],'Staff should check the current dependant rules before advising the student.'],
+   ['Credibility','Previous visa refusal','A student previously received a UK visa refusal and is now applying for a different programme.',['What were the reasons for the previous refusal?','Has the student addressed the issues?','Does the new course make sense academically?','Are the new answers consistent with the previous application?'],'Staff should review the previous refusal and identify whether the underlying issues have been addressed.'],
+   ['Credibility','Cannot explain the course','A student has received an offer for an MSc programme but cannot explain the modules or how the course relates to their background.',['Does the student understand the programme?','Can they explain why they selected it?','Can they identify relevant modules?','How does it support their career plans?'],'Staff should identify gaps in course knowledge and arrange proper preparation.'],
+   ['Credibility','Documents disagree','The student’s application form, CAS and supporting documents contain conflicting information.',['Which details do not match?','Are the differences significant?','Which documents should be checked?','Should the application proceed before this is resolved?'],'Staff should compare all relevant documents and resolve discrepancies before submission.'],
+   ['Destination','Study in Albania','A student wants to study in Albania and needs guidance on the admission and visa process.',['What institution and programme has the student selected?','What are the admission requirements?','Which visa route applies?','What documents are required?','Which official sources should staff consult?'],'Staff should understand the destination’s application route and verify the current requirements.'],
+   ['Destination','Limited budget','A student wants to study abroad but has a limited tuition budget and needs advice on alternative destinations.',['Which destinations fit the budget?','What are the tuition fees?','What additional costs should the student expect?','What are the admission and visa requirements?','Are there recognition or immigration risks?'],'Staff should recommend destinations on realistic costs, programme availability and verified immigration requirements. They must not promise visa approval.']];
+  var seen={},sel=-1;
+  $('#clist').innerHTML=C.map(function(c,i){return '<button class="cf" type="button" data-i="'+i+'" aria-pressed="false"><span class="no">'+(i+1)+'</span><span><small>'+c[0]+'</small><strong>'+c[1]+'</strong></span></button>'}).join('');
+  function open(i){
+    sel=i;seen[i]=1;
+    $$('#clist .cf').forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));b.classList.toggle('seen',!!seen[k])});
+    var c=C[i];
+    $('#cpanel').innerHTML='<div class="casehead"><span class="pill navy">Case '+(i+1)+'</span><span class="pill red">'+c[0]+'</span><span class="pill">Anonymised scenario</span></div><h3>'+c[1]+'</h3><div class="lbl">Situation</div><p style="margin:4px 0 14px">'+c[2]+'</p><div class="lbl">Ask staff</div><ul class="ticks" style="margin:8px 0 14px">'+c[3].map(function(q){return '<li><label><input type="checkbox"><span>'+q+'</span></label></li>'}).join('')+'</ul><div class="rv"><button class="btn red rvbtn" type="button">Reveal expected learning</button><div class="rvbody" hidden><b>Expected learning.</b> '+c[4]+'</div></div>';
+    $('#cseen').textContent=Object.keys(seen).length+' of 8 opened';
+  }
+  $('#clist').addEventListener('click',function(e){var b=e.target.closest('.cf');if(b)open(+b.getAttribute('data-i'))});
+  $('#rcase').addEventListener('click',function(){var k;do{k=Math.floor(Math.random()*C.length)}while(k===sel);open(k)});
+  open(0);
+})();
+
+/* ---------- quiz ---------- */
+(function(){
+  var Q=[
+   ['What does CAS stand for?','Confirmation of Acceptance for Studies',['Certificate of Admission for Students','Confirmation of Academic Standing','Course Approval Statement'],'It is the electronic record a licensed provider issues to support a Student visa application.'],
+   ['Who makes the final decision on a UK Student visa?','UK Visas and Immigration (UKVI)',['The university’s admissions office','The student’s sponsor','The WhiteRock counsellor'],'A university admits. UKVI decides whether the immigration requirements are met.'],
+   ['How long must the required funds normally be held?','28 consecutive days',['7 consecutive days','14 consecutive days','90 consecutive days'],'The balance must stay at or above the required amount for 28 days in a row.'],
+   ['How close must the end of the 28-day period be to the application date?','Within 31 days before it',['Within 7 days before it','Exactly on the application date','Within 6 months before it'],'The evidence must be recent: the period must end within 31 days before applying.'],
+   ['Does receiving a CAS guarantee visa approval?','No',['Yes, if the fees are paid','Yes, if the university is licensed','Only for postgraduate courses'],'A CAS is one requirement. UKVI still decides on the whole application.'],
+   ['A parent sponsors the student. What should the counsellor check?','Account ownership, access to funds, relationship evidence, written consent and the holding period',['Only that the parent is willing to pay','Only the parent’s job title','Only the closing balance'],'Willingness to pay is not evidence. Source, ownership, availability and documents all matter.'],
+   ['What is the purpose of a credibility interview?','To help UKVI assess whether the applicant is a genuine student',['To test how many answers a student has memorised','To confirm the tuition fee has been paid','To replace the financial evidence'],'It looks at understanding, consistency and genuine intentions.'],
+   ['Should students memorise answers written by counsellors?','No. They should understand their application and answer truthfully in their own words',['Yes, to avoid mistakes','Yes, for the financial questions only','Only if the student is nervous'],'Scripts are not credibility. Genuine understanding is.'],
+   ['Does every student on a taught Master’s qualify to bring a dependant?','No. The student must meet the current dependant rules',['Yes, all postgraduate students qualify','Yes, if the course is a year long','Yes, if the spouse can pay the fee'],'A taught MSc is not automatically eligible. Check course type, level, duration, start date and category.'],
+   ['What should staff do first when reviewing a previous refusal?','Obtain and examine the refusal letter and identify the reasons',['Reapply immediately with the same documents','Change the course name on the form','Advise the student to try another country'],'A fresh application does not fix a refusal. The actual reasons must be addressed.']];
+  var el=$('#quiz'),i=0,score=0,res=[],order;
+  function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+  function dots(){return '<div class="qdots">'+Q.map(function(_,k){return '<i class="'+(k===i?'cur':res[k]===1?'ok':res[k]===0?'bad':'')+'"></i>'}).join('')+'</div>'}
+  function intro(){
+    el.innerHTML='<div class="qres"><div class="lbl" style="color:#FF8A99">Knowledge check</div><div class="big" style="font-size:clamp(2rem,6vw,3.6rem);margin:10px 0">10 questions.<br><span>Beat the room.</span></div><p style="color:#DDE5F8">Pick an answer, see why, move on. Run it as a team game: one point for each correct hand-up.</p><button class="btn red" id="qs" type="button" style="margin-top:12px">Start the quiz</button></div>';
+    $('#qs').addEventListener('click',function(){i=0;score=0;res=[];ask()});
+  }
+  function ask(){
+    var q=Q[i];order=shuffle([q[1]].concat(q[2]));
+    el.innerHTML=dots()+'<div class="qq">'+q[0]+'</div><div class="qopts">'+order.map(function(o,k){return '<button class="qo" type="button" data-o="'+k+'"><b>'+'ABCD'[k]+'</b><span>'+o+'</span></button>'}).join('')+'</div><div class="qexp" id="qe" hidden></div><div class="qfoot"><span class="qscore">Question '+(i+1)+' of '+Q.length+' · Score '+score+'</span><button class="btn red" id="qn" type="button" hidden>'+(i===Q.length-1?'See result':'Next question')+'</button></div>';
+    $$('.qo',el).forEach(function(b){b.addEventListener('click',function(){pick(b)})});
+    $('#qn').addEventListener('click',function(){i++;if(i>=Q.length)finish();else ask()});
+  }
+  function pick(b){
+    var q=Q[i],k=+b.getAttribute('data-o'),good=order[k]===q[1];
+    $$('.qo',el).forEach(function(x,m){x.disabled=true;if(order[m]===q[1])x.classList.add('right')});
+    if(!good)b.classList.add('wrong');
+    res[i]=good?1:0;if(good)score++;
+    var e=$('#qe');e.hidden=false;e.innerHTML='<b>'+(good?'Correct':'Not quite')+'</b><p style="margin-top:4px">'+(good?'':'Answer: <b>'+q[1]+'</b>. ')+q[3]+'</p>';
+    $('.qscore',el).textContent='Question '+(i+1)+' of '+Q.length+' · Score '+score;
+    var d=$$('.qdots i',el)[i];d.className=good?'ok':'bad';
+    $('#qn').hidden=false;$('#qn').focus();
+  }
+  function finish(){
+    var msg=score>=9?'Visa-ready. You could teach this session.':score>=7?'Strong. Review the questions you missed.':score>=5?'Getting there. Revisit the finance and dependants slides.':'Worth another pass through the slides.';
+    el.innerHTML=dots()+'<div class="qres"><div class="lbl" style="color:#FF8A99">Final score</div><div class="big">'+score+'<span>/'+Q.length+'</span></div><p>'+msg+'</p><div class="row" style="justify-content:center;margin-top:8px"><button class="btn red" id="qr" type="button">Play again</button></div></div>';
+    $('#qr').addEventListener('click',function(){i=0;score=0;res=[];ask()});
+  }
+  intro();
+})();
+
+/* ---------- boot ---------- */
+slides.forEach(function(s){s.setAttribute('role','group');s.setAttribute('aria-label',s.getAttribute('data-title'))});
+var start=hashIndex();
+setCur(start);
+if(start>0){requestAnimationFrame(function(){go(start,true)})}
+})();
+</script>
